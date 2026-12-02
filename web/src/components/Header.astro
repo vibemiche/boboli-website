@@ -9,6 +9,7 @@ import type { Locale } from '../lib/locali';
 import { ui } from '../lib/ui';
 import { ABOUT } from '../lib/about';
 import { SEDI } from '../lib/sedi';
+import { GLUTEN_FREE_GUIDE } from '../lib/guides';
 
 // `overHero`: solo la home apre su una foto e l'header parte trasparente
 interface Props { lang: Lang; locali: Locale[]; overHero?: boolean; path: string; langs?: readonly Lang[] }
@@ -30,20 +31,20 @@ const more = [
   // il blog esiste solo in italiano
   { label: 'Blog', path: '/blog/' },
 ];
-// l'indice al centro dell'header: le sezioni della home nell'ordine in cui si
-// incontrano scorrendo. «I locali» porta all'elenco da cui si prenota.
+// le voci al centro dell'header (solo desktop): pagine vere, non ancore della
+// home, così portano ovunque allo stesso posto e passano forza alle pagine.
 const index = [
-  { label: t.nav.reviews, hash: 'recensioni' },
-  { label: t.nav.gf, hash: 'manifesto' },
-  { label: t.nav.food, hash: 'menu' },
-  { label: t.nav.places, hash: 'locali' },
+  { label: t.nav.food, path: '/menu/' },
+  { label: SEDI[lang].label, path: '/locali/' },
+  { label: t.nav.gf, path: GLUTEN_FREE_GUIDE.path },
+  { label: t.nav.jobs, path: '/lavora-con-noi/' },
 ];
 ---
 <header class:list={['site-header', { 'is-solid': !overHero }]} data-over-hero={overHero ? '' : undefined}>
   <a class="brand" href={lp(lang, '/')} aria-label={t.nav.home}><Logo /></a>
   <nav class="site-header__index" aria-label={t.nav.sections}>
     <ul>
-      {index.map((i) => <li><a href={lp(lang, `/#${i.hash}`)} data-index={i.hash}>{i.label}</a></li>)}
+      {index.map((i) => <li><a href={lp(lang, i.path)} aria-current={path === i.path ? 'page' : undefined}>{i.label}</a></li>)}
     </ul>
   </nav>
   <div class="site-header__actions">
@@ -104,19 +105,6 @@ const index = [
     window.addEventListener('scroll', update, { passive: true });
     // un link dell'indice porta sempre la barra con sé
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
-  }
-
-  // Sulla home la voce dell'indice segue la sezione in cui ti trovi.
-  const indexLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-index]')];
-  const targets = indexLinks.map((a) => document.getElementById(a.dataset.index!)).filter((el): el is HTMLElement => !!el);
-  if (targets.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        indexLinks.forEach((a) => (a.dataset.index === e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-      }
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    targets.forEach((el) => io.observe(el));
   }
 
   if (burger && overlay) {

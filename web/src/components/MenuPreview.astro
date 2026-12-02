@@ -1,0 +1,113 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BookButton from './BookButton.astro';
+import { lp } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import type { Locale } from '../lib/locali';
+import { ui } from '../lib/ui';
+import { menuPdf, menuImages } from '../lib/menu';
+
+// Il menu nella pagina della sede, subito sotto la prima schermata: è quello che
+// si vuole vedere prima di prenotare. Una fila di pagine da scorrere; toccandone
+// una si apre in grande. Il PDF dei ristoranti si disegna solo quando la fila
+// arriva vicino allo schermo, così non pesa sull'apertura della pagina.
+interface Props { lang: Lang; locale: Locale }
+const { lang, locale: l } = Astro.props;
+const t = ui[lang];
+const m = t.menuPage;
+const id = l.id === 'to-go' ? 'to-go' : 'ristoranti';
+const pdf = menuPdf(id);
+const images = pdf
+  ? []
+  : await Promise.all(
+      menuImages(id).map(async ({ image, label }) => ({
+        image,
+        label,
+        full: (await getImage({ src: image, width: image.width, format: 'jpg', quality: 88 })).src,
+      })),
+    );
+
+const TEXT: Record<Lang, { title: string; hint: string; all: string }> = {
+  it: { title: 'Prima di prenotare, guarda cosa si mangia.', hint: 'Scorri le pagine, tocca per ingrandire.', all: 'Tutto il menu' },
+  en: { title: 'Before you book, see what’s on the menu.', hint: 'Swipe through the pages, tap to zoom.', all: 'The full menu' },
+  es: { title: 'Antes de reservar, mira lo que se come.', hint: 'Desliza las páginas, toca para ampliar.', all: 'Toda la carta' },
+  de: { title: 'Vor dem Reservieren: schau, was es gibt.', hint: 'Durch die Seiten wischen, zum Vergrößern tippen.', all: 'Die ganze Karte' },
+  fr: { title: 'Avant de réserver, découvrez la carte.', hint: 'Faites défiler les pages, touchez pour agrandir.', all: 'Toute la carte' },
+};
+const x = TEXT[lang];
+const menuHref = lp(lang, id === 'to-go' ? '/menu/#to-go' : '/menu/');
+---
+<section class="menu-peek" aria-labelledby="menu-peek-title">
+  <div class="menu-peek__head">
+    <div>
+      <p class="u-label menu-peek__kicker">{m.kicker}</p>
+      <h2 class="menu-peek__title" id="menu-peek-title">{x.title}</h2>
+      <p class="menu-peek__hint">{x.hint}</p>
+    </div>
+    <div class="menu-peek__actions">
+      <a class="btn btn--ghost" href={menuHref}>{x.all} &rarr;</a>
+      <BookButton lang={lang} locale={l} class="btn--ink" />
+    </div>
+  </div>
+  {pdf ? (
+    <div class="menu-peek__strip" data-peek-pdf={pdf} data-page-label={m.page(9991, 9992)} tabindex="0" aria-label={m.kicker}>
+      <a class="menu-peek__fallback" href={menuHref}>{m.loading}</a>
+    </div>
+  ) : (
+    <div class="menu-peek__strip" tabindex="0" aria-label={m.kicker}>
+      {images.map((p, i) => (
+        <a class="menu-peek__sheet" href={p.full} target="_blank" rel="noopener" aria-label={`${m.page(i + 1, images.length)} — ${p.label}`}>
+          <Image src={p.image} widths={[480, 800]} sizes="(max-width: 760px) 80vw, 420px" alt={`${m.kicker} — ${p.label}`} loading="lazy" />
+        </a>
+      ))}
+    </div>
+  )}
+</section>
+
+<script>
+  // Disegna le pagine del PDF come miniature leggere, solo quando servono.
+  const strip = document.querySelector<HTMLElement>('[data-peek-pdf]');
+  if (strip) {
+    const draw = async () => {
+      const url = strip.dataset.peekPdf!;
+      try {
+        const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+        const worker = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url');
+        pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+        const doc = await pdfjs.getDocument({ url }).promise;
+        strip.textContent = '';
+        const height = Math.min(strip.clientHeight || 420, 560) * Math.min(devicePixelRatio || 1, 2);
+        // copertina e retro non dicono cosa si mangia: si parte dai piatti
+        const first = doc.numPages > 2 ? 2 : 1;
+        const last = doc.numPages > 2 ? doc.numPages - 1 : doc.numPages;
+        for (let n = first; n <= last; n++) {
+          const page = await doc.getPage(n);
+          const base = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({ scale: height / base.height });
+          const a = document.createElement('a');
+          a.className = 'menu-peek__sheet';
+          a.href = `${url}#page=${n}`;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.style.aspectRatio = String(base.width / base.height);
+          a.setAttribute('aria-label', String(strip.dataset.pageLabel).replace('9991', String(n)).replace('9992', String(doc.numPages)));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          a.append(canvas);
+          strip.append(a);
+          await page.render({ canvas, viewport }).promise;
+          a.classList.add('is-ready');
+        }
+      } catch {
+        /* resta il link al menu */
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); draw(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(strip);
+    } else draw();
+  }
+</script>

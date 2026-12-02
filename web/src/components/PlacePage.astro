@@ -6,6 +6,7 @@ import Badges from './Badges.astro';
 import Reveal from './Reveal.astro';
 import OpenNow from './OpenNow.astro';
 import ToGoPasta from './ToGoPasta.astro';
+import MenuPreview from './MenuPreview.astro';
 import { lp } from '../lib/i18n';
 import type { Lang } from '../lib/i18n';
 import { getLocali, toneOf } from '../lib/locali';
@@ -56,6 +57,8 @@ const jsonLd = [
         <a class="btn btn--ghost" href={maps} target="_blank" rel="noopener">{t.place.directions}</a>
       </Fragment>
     </FormatBlock>
+
+    <MenuPreview lang={lang} locale={l} />
 
     <section class:list={['place__info', { 'place__info--photo': gallery.length > 0 }]}>
       <div class="place__info-text" data-reveal>

@@ -4,6 +4,191 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/en/menu/(.+)",
+      "destination": "/en/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/es/menu(.*)",
+      "destination": "/es/carta/",
+      "permanent": true
+    },
+    {
+      "source": "/de/speisekarte/(.+)",
+      "destination": "/de/speisekarte/",
+      "permanent": true
+    },
+    {
+      "source": "/de/menu(.*)",
+      "destination": "/de/speisekarte/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/menu(.*)",
+      "destination": "/fr/carte/",
+      "permanent": true
+    },
+    {
+      "source": "/en/products(.*)",
+      "destination": "/en/smartbox/",
+      "permanent": true
+    },
+    {
+      "source": "/es/productos(.*)",
+      "destination": "/es/smartbox/",
+      "permanent": true
+    },
+    {
+      "source": "/de/produkte(.*)",
+      "destination": "/de/smartbox/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/produits(.*)",
+      "destination": "/fr/smartbox/",
+      "permanent": true
+    },
+    {
+      "source": "/en/food-order(.*)",
+      "destination": "/en/restaurants/to-go/",
+      "permanent": true
+    },
+    {
+      "source": "/es/pedidos(.*)",
+      "destination": "/es/restaurantes/to-go/",
+      "permanent": true
+    },
+    {
+      "source": "/de/bestellungen(.*)",
+      "destination": "/de/restaurants/to-go/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/commandes(.*)",
+      "destination": "/fr/restaurants/to-go/",
+      "permanent": true
+    },
+    {
+      "source": "/en/event-venue(.*)",
+      "destination": "/en/events/",
+      "permanent": true
+    },
+    {
+      "source": "/es/evento-sede(.*)",
+      "destination": "/es/eventos/",
+      "permanent": true
+    },
+    {
+      "source": "/de/veranstaltungsort(.*)",
+      "destination": "/de/events/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/espace-evenementiel(.*)",
+      "destination": "/fr/evenements/",
+      "permanent": true
+    },
+    {
+      "source": "/es/nosotros(.*)",
+      "destination": "/es/quienes-somos/",
+      "permanent": true
+    },
+    {
+      "source": "/de/uber-uns(.*)",
+      "destination": "/de/ueber-uns/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/a-propos(.*)",
+      "destination": "/fr/qui-sommes-nous/",
+      "permanent": true
+    },
+    {
+      "source": "/en/legal-notice(.*)",
+      "destination": "/note-legali/",
+      "permanent": true
+    },
+    {
+      "source": "/es/proteccion-de-datos(.*)",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/it/blog/(cucina-fiorentina-guida-completa-ai-piatti-tipici|florentine-cuisine-a-complete-guide-to-traditional-dishes)(.*)",
+      "destination": "/blog/cucina-fiorentina-guida-completa-ai-piatti-tipici/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/(cucina-fiorentina-guida-completa-ai-piatti-tipici|florentine-cuisine-a-complete-guide-to-traditional-dishes)(.*)",
+      "destination": "/en/blog/florentine-food-guide-typical-dishes/",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/(cucina-fiorentina-guida-completa-ai-piatti-tipici|florentine-cuisine-a-complete-guide-to-traditional-dishes)(.*)",
+      "destination": "/es/blog/cocina-florentina-guia-platos-tipicos/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/(cucina-fiorentina-guida-completa-ai-piatti-tipici|florentine-cuisine-a-complete-guide-to-traditional-dishes)(.*)",
+      "destination": "/de/blog/florentiner-kueche-typische-gerichte/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/(cucina-fiorentina-guida-completa-ai-piatti-tipici|florentine-cuisine-a-complete-guide-to-traditional-dishes)(.*)",
+      "destination": "/fr/blog/cuisine-florentine-guide-plats-typiques/",
+      "permanent": true
+    },
+    {
+      "source": "/it/blog/(casa-bobolis-traditional-recipes-the-taste-of-tuscan-tradition|le-ricette-storiche-di-casa-boboli|les-recettes-de-la-casa-boboli-le-gout-de-la-tradition-toscane|las-recetas-historicas-de-casa-boboli-sabor-de-la-tradicion-toscana)(.*)",
+      "destination": "/blog/le-ricette-storiche-di-casa-boboli/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/(casa-bobolis-traditional-recipes-the-taste-of-tuscan-tradition|le-ricette-storiche-di-casa-boboli|les-recettes-de-la-casa-boboli-le-gout-de-la-tradition-toscane|las-recetas-historicas-de-casa-boboli-sabor-de-la-tradicion-toscana)(.*)",
+      "destination": "/en/blog/boboli-family-recipes-peposo/",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/(casa-bobolis-traditional-recipes-the-taste-of-tuscan-tradition|le-ricette-storiche-di-casa-boboli|les-recettes-de-la-casa-boboli-le-gout-de-la-tradition-toscane|las-recetas-historicas-de-casa-boboli-sabor-de-la-tradicion-toscana)(.*)",
+      "destination": "/es/blog/recetas-historicas-de-casa-boboli/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/(casa-bobolis-traditional-recipes-the-taste-of-tuscan-tradition|le-ricette-storiche-di-casa-boboli|les-recettes-de-la-casa-boboli-le-gout-de-la-tradition-toscane|las-recetas-historicas-de-casa-boboli-sabor-de-la-tradicion-toscana)(.*)",
+      "destination": "/de/blog/familienrezepte-von-casa-boboli/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/(casa-bobolis-traditional-recipes-the-taste-of-tuscan-tradition|le-ricette-storiche-di-casa-boboli|les-recettes-de-la-casa-boboli-le-gout-de-la-tradition-toscane|las-recetas-historicas-de-casa-boboli-sabor-de-la-tradicion-toscana)(.*)",
+      "destination": "/fr/blog/recettes-historiques-de-casa-boboli/",
+      "permanent": true
+    },
+    {
+      "source": "/it/blog/(visiting-florence-between-art-and-flavors|visitando-florencia-entre-arte-y-sabores|visiter-florence-entre-art-et-saveurs|visitare-firenze-tra-arte-e-sapori)(.*)",
+      "destination": "/blog/visitare-firenze-tra-arte-e-sapori/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/(visiting-florence-between-art-and-flavors|visitando-florencia-entre-arte-y-sabores|visiter-florence-entre-art-et-saveurs|visitare-firenze-tra-arte-e-sapori)(.*)",
+      "destination": "/en/blog/visiting-florence-art-and-food/",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/(visiting-florence-between-art-and-flavors|visitando-florencia-entre-arte-y-sabores|visiter-florence-entre-art-et-saveurs|visitare-firenze-tra-arte-e-sapori)(.*)",
+      "destination": "/es/blog/visitar-florencia-arte-y-sabores/",
+      "permanent": true
+    },
+    {
+      "source": "/de/blog/(visiting-florence-between-art-and-flavors|visitando-florencia-entre-arte-y-sabores|visiter-florence-entre-art-et-saveurs|visitare-firenze-tra-arte-e-sapori)(.*)",
+      "destination": "/de/blog/florenz-besuchen-kunst-und-kueche/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/(visiting-florence-between-art-and-flavors|visitando-florencia-entre-arte-y-sabores|visiter-florence-entre-art-et-saveurs|visitare-firenze-tra-arte-e-sapori)(.*)",
+      "destination": "/fr/blog/visiter-florence-art-et-saveurs/",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

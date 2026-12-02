@@ -53,6 +53,7 @@ const stampId = `bollino-${l.id}`;
           come parte dell'intestazione, non come un'etichetta staccata */}
       <Title class="format__heading">
         <span class="u-label format__kicker">{kicker}</span>
+        <span class="sr-only">: </span>
         <span class="format__title">{l.title}</span>
       </Title>
       {l.body.map((p) => <p class="format__copy">{p}</p>)}

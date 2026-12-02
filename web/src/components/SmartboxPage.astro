@@ -29,6 +29,7 @@ const jsonLd = [breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp(lang, '/')
         {/* il sopratitolo sta dentro l'h1: Google legge anche le parole che si cercano */}
         <h1 class="h1-stack">
           <span class="u-label gift__kicker">{s.kicker}</span>
+          <span class="sr-only">: </span>
           <span class="gift__title">{s.h1}</span>
         </h1>
         <p class="gift__lead">{s.lead}</p>

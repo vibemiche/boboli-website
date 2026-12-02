@@ -47,6 +47,7 @@ const jsonLd = [breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp(lang, '/')
       {/* il sopratitolo sta dentro l'h1: Google legge anche le parole che si cercano */}
       <h1 class="h1-stack h1-stack--flat">
         <span class="u-label carte__kicker">{m.kicker}</span>
+        <span class="sr-only">: </span>
         <span class="carte__title">{m.h1}</span>
       </h1>
       <p class="carte__lead">{m.lead}</p>
@@ -56,7 +57,9 @@ const jsonLd = [breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp(lang, '/')
       {menus.map((x, i) => (
         <button type="button" role="tab" id={`tab-${x.id}`} aria-controls={x.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={x.id}>
           <span class="carte__tab-name">{x.name}</span>
+          <span class="sr-only"> — </span>
           <span class="carte__tab-meta">{x.meta}</span>
+          <span class="sr-only">. </span>
         </button>
       ))}
     </div>

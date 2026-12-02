@@ -13,6 +13,21 @@ const mapsUrl = (l: Locale) =>
 
 const abs = (path: string, site: URL) => new URL(path, site).href;
 const orgId = (site: URL) => abs(lp('it', '/'), site) + '#organization';
+const restaurantId = (l: Locale, site: URL) => abs(lp('it', `/locali/${l.id}/`), site) + '#restaurant';
+
+/**
+ * Il gruppo, in breve: sta dentro ogni locale come `parentOrganization`, così anche
+ * la pagina di una sola sede dice a chi appartiene senza dipendere dalla home.
+ */
+const orgRef = (lang: Lang, site: URL) => ({
+  '@type': 'Organization',
+  '@id': orgId(site),
+  name: 'Trattoria Boboli',
+  url: abs(lp(lang, '/'), site),
+});
+
+/** Il To-Go non ha la carta dei ristoranti: panini, pasta fresca e dolci. */
+const TO_GO_ITEMS = [1, 2, 6];
 
 /** Il ritaglio 1200×630 della foto: anteprima social e `image` dei dati strutturati. */
 export async function socialImage(slot: string, site: URL): Promise<string | null> {
@@ -31,10 +46,13 @@ export function restaurantSchema(l: Locale, lang: Lang, t: Dict, site: URL, imag
   return {
     '@context': 'https://schema.org',
     '@type': 'Restaurant',
-    '@id': abs(lp('it', `/locali/${l.id}/`), site) + '#restaurant',
+    '@id': restaurantId(l, site),
     name: l.nameLegal,
-    alternateName: l.nameShort,
-    description: l.blurb,
+    ...(l.alternateName.length ? { alternateName: l.alternateName } : {}),
+    // Il blurb da solo («Cena, coppie, atmosfera, vino.») non dice cos'è: aggiungo
+    // indirizzo e che è una delle quattro sedi.
+    description: t.meta.placeDesc(l.blurb, l.street, l.zone, false),
+    branchCode: l.id,
     url: abs(lp(lang, `/locali/${l.id}/`), site),
     ...(image ? { image } : {}),
     address: {
@@ -61,7 +79,7 @@ export function restaurantSchema(l: Locale, lang: Lang, t: Dict, site: URL, imag
       hasMenuSection: {
         '@type': 'MenuSection',
         name: t.meta.menuName,
-        hasMenuItem: t.menu.items.map((name) => ({
+        hasMenuItem: t.menu.items.filter((_, i) => l.id !== 'to-go' || TO_GO_ITEMS.includes(i)).map((name) => ({
           '@type': 'MenuItem',
           name,
           suitableForDiet: 'https://schema.org/GlutenFreeDiet',
@@ -81,11 +99,29 @@ export function restaurantSchema(l: Locale, lang: Lang, t: Dict, site: URL, imag
       hostingOrganization: { '@type': 'Organization', name: 'Associazione Italiana Celiachia (AIC)', url: 'https://www.celiachia.it/' },
     },
     ...(l.googleUrl || l.sameAs.length ? { sameAs: [...(l.googleUrl ? [l.googleUrl] : []), ...l.sameAs] } : {}),
-    parentOrganization: { '@id': orgId(site) },
+    parentOrganization: orgRef(lang, site),
   };
 }
 
-export function organizationSchema(t: Dict, lang: Lang, site: URL) {
+/** Le quattro sedi in un elenco: dice in modo esplicito che il marchio è un gruppo di locali. */
+export function locationsListSchema(locali: Locale[], lang: Lang, t: Dict, site: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': abs(lp(lang, '/'), site) + '#locali',
+    name: t.meta.listName,
+    numberOfItems: locali.length,
+    itemListElement: locali.map((l, n) => ({
+      '@type': 'ListItem',
+      position: n + 1,
+      name: l.nameLegal,
+      url: abs(lp(lang, `/locali/${l.id}/`), site),
+      item: { '@id': restaurantId(l, site) },
+    })),
+  };
+}
+
+export function organizationSchema(t: Dict, lang: Lang, site: URL, locali: Locale[] = []) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -98,8 +134,20 @@ export function organizationSchema(t: Dict, lang: Lang, site: URL) {
     description: t.meta.orgDesc,
     foundingDate: '1978',
     logo: abs('/apple-touch-icon.png', site),
+    alternateName: 'Boboli',
     sameAs: ['https://www.instagram.com/trattoria.boboli/'],
     areaServed: { '@type': 'City', name: 'Firenze' },
+    // le sedi del gruppo, ognuna con la sua pagina: è il segnale «quattro locali»
+    ...(locali.length
+      ? {
+          subOrganization: locali.map((l) => ({
+            '@type': 'Restaurant',
+            '@id': restaurantId(l, site),
+            name: l.nameLegal,
+            url: abs(lp(lang, `/locali/${l.id}/`), site),
+          })),
+        }
+      : {}),
   };
 }
 

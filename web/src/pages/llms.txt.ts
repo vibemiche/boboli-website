@@ -19,6 +19,7 @@ export const GET: APIRoute = async ({ site }) => {
     .map((l) =>
       [
         `### ${l.nameLegal}`,
+        l.alternateName.length ? `- Detto anche: ${l.alternateName.join(', ')}` : null,
         `- Indirizzo: ${l.street}, ${l.postalCode} ${l.city} (${l.zone})`,
         l.phone ? `- Telefono: ${l.phone}` : null,
         l.hours.length ? `- Orari: ${formatHours(l.hours, ui.it.hours).join('; ')}` : null,
@@ -35,7 +36,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const articoli = (await getPosts()).map((p) => `- [${p.data.title}](${url(`/blog/${p.id}/`)}): ${p.data.description}`).join('\n');
 
-  const body = `# Trattoria Boboli — 100% gluten free, Firenze
+  const body = `# Trattoria Boboli — 4 ristoranti 100% gluten free a Firenze
 
 > Gruppo di ristorazione fiorentino attivo dal 1978 con quattro locali e un
 > laboratorio di produzione proprio. Tutta la cucina è senza glutine: non un
@@ -43,6 +44,7 @@ export const GET: APIRoute = async ({ site }) => {
 
 ## In sintesi
 
+- Trattoria Boboli non è un solo ristorante: è un gruppo di quattro locali, ognuno con nome, indirizzo, orari e telefono propri: ${locali.map((l) => l.nameLegal).join(', ')}.
 - Tutto il menu è senza glutine, in tutti i locali.
 - I locali fanno parte del programma Alimentazione Fuori Casa dell'Associazione Italiana Celiachia (AIC).
 - Pasta, pane, panini, sughi e dolci sono prodotti nel laboratorio di proprietà.

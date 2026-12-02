@@ -25,6 +25,8 @@ const locali = defineCollection({
     // corrispondenza esatta che regge il posizionamento locale.
     nameLegal: z.string(),
     nameShort: z.string(),
+    // Come la gente chiama il locale (recensioni, ricerche): `alternateName` dei dati strutturati.
+    alternateName: z.array(z.string()).default([]),
     // L'illustrazione tonda accanto al verbo: un file in assets/illustrazioni/.
     seal: z.string().nullable().default(null),
     street: z.string(),

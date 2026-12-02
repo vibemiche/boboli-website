@@ -84,7 +84,7 @@ const glutenFree: Guide = {
   landmarks: ['pitti', 'duomo'],
   tr: {
     it: {
-      title: 'Ristorante senza glutine a Firenze per celiaci · Boboli',
+      title: 'Ristoranti per celiaci a Firenze: 4 locali senza glutine',
       desc: 'Quattro ristoranti a Firenze dove tutto il menu è senza glutine, nel programma AIC Alimentazione Fuori Casa: cucina toscana, pasta fresca, bistecca e panini.',
       label: 'Senza glutine a Firenze',
       h1: 'Mangiare senza glutine a Firenze, senza pensieri.',
@@ -133,7 +133,7 @@ const glutenFree: Guide = {
       ],
     },
     en: {
-      title: 'Gluten-free restaurant in Florence for coeliacs · Boboli',
+      title: 'Restaurants for coeliacs in Florence: 4 gluten-free places',
       desc: 'Four restaurants in Florence where the whole menu is gluten free, part of the Italian Coeliac Association eating-out programme: Tuscan food, fresh pasta, steak.',
       label: 'Gluten free in Florence',
       h1: 'Eating gluten free in Florence, without a worry.',
@@ -182,7 +182,7 @@ const glutenFree: Guide = {
       ],
     },
     es: {
-      title: 'Restaurante sin gluten en Florencia para celíacos · Boboli',
+      title: 'Restaurantes para celíacos en Florencia: 4 locales sin gluten',
       desc: 'Cuatro restaurantes en Florencia con toda la carta sin gluten, dentro del programa de la Asociación Italiana de Celiaquía: cocina toscana, pasta fresca y bistec.',
       label: 'Sin gluten en Florencia',
       h1: 'Comer sin gluten en Florencia, sin preocupaciones.',
@@ -231,7 +231,7 @@ const glutenFree: Guide = {
       ],
     },
     de: {
-      title: 'Glutenfreies Restaurant in Florenz bei Zöliakie · Boboli',
+      title: 'Restaurants bei Zöliakie in Florenz: 4 glutenfreie Lokale',
       desc: 'Vier Restaurants in Florenz mit komplett glutenfreier Karte, Teil des Programms der italienischen Zöliakie-Gesellschaft: toskanische Küche, frische Pasta, Steak.',
       label: 'Glutenfrei in Florenz',
       h1: 'Glutenfrei essen in Florenz, ganz ohne Sorgen.',
@@ -280,7 +280,7 @@ const glutenFree: Guide = {
       ],
     },
     fr: {
-      title: 'Restaurant sans gluten à Florence pour cœliaques · Boboli',
+      title: 'Restaurants pour cœliaques à Florence : 4 adresses sans gluten',
       desc: "Quatre restaurants à Florence où toute la carte est sans gluten, dans le programme de l'Association italienne des cœliaques : cuisine toscane, pâtes fraîches.",
       label: 'Sans gluten à Florence',
       h1: 'Manger sans gluten à Florence, sans y penser.',

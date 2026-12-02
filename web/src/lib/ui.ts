@@ -1,8 +1,8 @@
 const it = {
   meta: {
-    homeTitle: 'Ristoranti senza glutine a Firenze · Trattoria Boboli',
+    homeTitle: '4 ristoranti senza glutine a Firenze · Trattoria Boboli',
     homeDesc:
-      'Quattro ristoranti a Firenze con tutta la cucina senza glutine, anche per celiaci, dal 1978: trattoria, vino e panini tra Oltrarno e Santa Croce. Prenota online.',
+      'Trattoria Boboli: quattro ristoranti 100% senza glutine a Firenze, dal 1978. Trattoria 1978, La Cantina e To-Go in Oltrarno, Al Bargello a Santa Croce.',
     // Il titolo per Google: marchio breve + cosa si cerca («ristorante senza glutine a Firenze»).
     placeTitle: (id: string) =>
       (({
@@ -12,13 +12,14 @@ const it = {
         'to-go': 'Boboli To-Go · Panini senza glutine da asporto a Firenze',
       }) as Record<string, string>)[id],
     placeDesc: (blurb: string, addr: string, zone: string, bookable: boolean) =>
-      `${blurb} ${addr}, ${zone}, Firenze. Menu 100% senza glutine${bookable ? ': prenota online' : ''}.`,
+      `${blurb} ${addr}, ${zone}, Firenze. Uno dei 4 locali Boboli, tutti 100% senza glutine${bookable ? ': prenota online' : ''}.`,
     skip: 'Vai al contenuto',
     orgDesc:
       'Gruppo di ristorazione fiorentino con quattro locali e un laboratorio di produzione proprio: tutta la cucina è senza glutine.',
     cuisine: ['Toscana', 'Italiana'],
     menuName: 'Tutto il menu, senza glutine',
     keywords: 'senza glutine, gluten free, celiaci, cucina toscana, Firenze',
+    listName: 'I 4 ristoranti di Trattoria Boboli a Firenze',
   },
   nav: {
     home: 'Trattoria Boboli, home',
@@ -44,7 +45,7 @@ const it = {
   },
   hero: {
     word: 'A tavola!',
-    h1Hidden: 'cucina 100% senza glutine a Firenze',
+    h1Hidden: '4 ristoranti con cucina 100% senza glutine a Firenze',
     lead: "C'è posto per un altro piatto, un altro bicchiere e ancora due chiacchiere.",
     answer: 'E tutto il piacere è 100% senza glutine.',
     since: 'Firenze, dal 1978.',
@@ -113,12 +114,13 @@ const it = {
     firenzeAlt: 'Veduta di Firenze dal Giardino di Boboli: il Duomo e i tetti della città',
   },
   seo: {
-    title: 'Boboli a Firenze: cucina 100% senza glutine dal 1978',
+    title: 'Boboli a Firenze: 4 ristoranti 100% senza glutine dal 1978',
     copy: (a: Link) => [
       `Oggi puoi trovarci in Via Romana e in Via Ghibellina, per ${a('al-bargello', 'una cena')}, ${a('trattoria-1978', 'un pranzo in trattoria')}, ${a('la-cantina', 'un bicchiere in cantina')}, ${a('to-go', 'un panino da portare via')} o ${a('prodotti', 'qualcosa di buono da portare a casa')}.`,
     ],
     faqTitle: 'Domande che ci fanno spesso',
     faq: [
+      ['Trattoria Boboli è un solo ristorante?', 'No: Trattoria Boboli è un gruppo di quattro locali a Firenze, tutti 100% senza glutine, ognuno con il suo carattere. Trattoria Boboli 1978 per il pranzo e la cucina toscana, Al Bargello per la cena, La Cantina per vino e degustazioni, To-Go per panini e pasta fresca da asporto.'],
       ['Tutto il menu è senza glutine?', 'Sì, in tutti e quattro i locali. Il senza glutine è il punto di partenza della cucina: pasta, pane, panini, sughi e dolci nascono nel nostro laboratorio.'],
       ['Dove mangiare gluten free a Firenze?', 'In Oltrarno, in Via Romana, ci sono Trattoria Boboli 1978 Gluten Free al 45/R, Trattoria Boboli La Cantina Gluten Free al 60/R e Trattoria Boboli To-Go Gluten Free al 52. A Santa Croce c\'è Trattoria Boboli Al Bargello Gluten Free, in Via Ghibellina 147/R. In tutti e quattro il menu è interamente senza glutine.'],
       ['Serve prenotare?', 'È consigliato, soprattutto a cena e nel fine settimana. Trattoria, Bargello e Cantina si prenotano online dal pulsante Prenota; ogni locale risponde anche al telefono.'],
@@ -283,15 +285,16 @@ const full = (t: string) => t.replace(/^0/, '');
 
 const en: Dict = {
   meta: {
-    homeTitle: 'Gluten-free restaurants in Florence · Trattoria Boboli',
+    homeTitle: '4 gluten-free restaurants in Florence · Trattoria Boboli',
     homeDesc:
-      'Four restaurants in Florence with a 100% gluten-free kitchen since 1978, coeliac friendly: trattoria, wine and sandwiches in Oltrarno and Santa Croce. Book online.',
+      'Trattoria Boboli: four 100% gluten-free restaurants in Florence since 1978. Trattoria 1978, La Cantina and To-Go in the Oltrarno, Al Bargello in Santa Croce.',
     placeTitle: (id) => (({ 'trattoria-1978': 'Trattoria Boboli 1978 · Gluten-free restaurant in Florence', 'al-bargello': 'Boboli Al Bargello · Gluten-free restaurant in Florence', 'la-cantina': 'Boboli La Cantina · Gluten-free food & wine in Florence', 'to-go': 'Boboli To-Go · Gluten-free sandwiches to go in Florence' }) as Record<string, string>)[id],
-    placeDesc: (blurb, addr, zone, bookable) => `${blurb} ${addr}, ${zone}, Florence. 100% gluten-free menu${bookable ? ': book online' : ''}.`,
+    placeDesc: (blurb, addr, zone, bookable) => `${blurb} ${addr}, ${zone}, Florence. One of Boboli's 4 restaurants, all 100% gluten free${bookable ? ': book online' : ''}.`,
     skip: 'Skip to content',
     orgDesc: 'Florentine restaurant group with four restaurants and its own production workshop: the whole kitchen is gluten free.',
     cuisine: ['Tuscan', 'Italian'],
     keywords: 'gluten free, coeliac friendly, celiac, Tuscan food, Florence',
+    listName: 'The 4 Trattoria Boboli restaurants in Florence',
     menuName: 'The whole menu, gluten free',
   },
   nav: {
@@ -318,7 +321,7 @@ const en: Dict = {
   },
   hero: {
     word: 'A tavola!',
-    h1Hidden: 'a 100% gluten-free kitchen in Florence',
+    h1Hidden: '4 restaurants with a 100% gluten-free kitchen in Florence',
     lead: "There's room for one more dish, one more glass and a little more chatter.",
     answer: 'And every bit of the pleasure is 100% gluten free.',
     since: 'Florence, since 1978.',
@@ -386,12 +389,13 @@ const en: Dict = {
     firenzeAlt: 'Florence seen from the Boboli Gardens: the Duomo and the city rooftops',
   },
   seo: {
-    title: 'Boboli in Florence: 100% gluten-free cooking since 1978',
+    title: 'Boboli in Florence: 4 restaurants, 100% gluten free since 1978',
     copy: (a) => [
       `Today you'll find us on Via Romana and Via Ghibellina, for ${a('al-bargello', 'dinner')}, ${a('trattoria-1978', 'lunch at the trattoria')}, ${a('la-cantina', 'a glass at the cantina')}, ${a('to-go', 'a sandwich to go')} or ${a('prodotti', 'something good to take home')}.`,
     ],
     faqTitle: 'Questions we often get',
     faq: [
+      ['Is Trattoria Boboli a single restaurant?', 'No: Trattoria Boboli is a group of four places in Florence, all 100% gluten free, each with its own character. Trattoria Boboli 1978 for lunch and Tuscan cooking, Al Bargello for dinner, La Cantina for wine and tastings, To-Go for sandwiches and fresh pasta to take away.'],
       ['Is the whole menu gluten free?', 'Yes, at all four restaurants. Gluten free is where our cooking starts: pasta, bread, sandwiches, sauces and desserts are all made in our own workshop.'],
       ['Where can I eat gluten free in Florence?', 'In the Oltrarno, on Via Romana: Trattoria Boboli 1978 Gluten Free at 45/R, Trattoria Boboli La Cantina Gluten Free at 60/R and Trattoria Boboli To-Go Gluten Free at 52. In Santa Croce: Trattoria Boboli Al Bargello Gluten Free, Via Ghibellina 147/R. In all four the whole menu is gluten free.'],
       ['Do I need to book?', 'It is recommended, especially for dinner and at weekends. You can book the Trattoria, the Bargello and the Cantina online with the Book button, or call any of the restaurants.'],
@@ -552,16 +556,17 @@ const en: Dict = {
 
 const es: Dict = {
   meta: {
-    homeTitle: 'Restaurantes sin gluten en Florencia · Trattoria Boboli',
+    homeTitle: '4 restaurantes sin gluten en Florencia · Trattoria Boboli',
     homeDesc:
-      'Cuatro restaurantes en Florencia con cocina 100% sin gluten desde 1978, también para celíacos: trattoria, vino y bocadillos en Oltrarno y Santa Croce. Reserva online.',
+      'Trattoria Boboli: cuatro restaurantes 100% sin gluten en Florencia desde 1978. Trattoria 1978, La Cantina y To-Go en el Oltrarno, Al Bargello en Santa Croce.',
     placeTitle: (id) => (({ 'trattoria-1978': 'Trattoria Boboli 1978 · Restaurante sin gluten en Florencia', 'al-bargello': 'Boboli Al Bargello · Restaurante sin gluten en Florencia', 'la-cantina': 'Boboli La Cantina · Vino y cocina sin gluten en Florencia', 'to-go': 'Boboli To-Go · Bocadillos sin gluten para llevar, Florencia' }) as Record<string, string>)[id],
-    placeDesc: (blurb, addr, zone, bookable) => `${blurb} ${addr}, ${zone}, Florencia. Carta 100% sin gluten${bookable ? ': reserva online' : ''}.`,
+    placeDesc: (blurb, addr, zone, bookable) => `${blurb} ${addr}, ${zone}, Florencia. Uno de los 4 locales Boboli, todos 100% sin gluten${bookable ? ': reserva online' : ''}.`,
     skip: 'Ir al contenido',
     orgDesc: 'Grupo de restauración florentino con cuatro locales y obrador propio: toda la cocina es sin gluten.',
     cuisine: ['Toscana', 'Italiana'],
     menuName: 'Toda la carta, sin gluten',
     keywords: 'sin gluten, celíacos, cocina toscana, Florencia',
+    listName: 'Los 4 restaurantes de Trattoria Boboli en Florencia',
   },
   nav: {
     home: 'Trattoria Boboli, inicio',
@@ -587,7 +592,7 @@ const es: Dict = {
   },
   hero: {
     word: 'A tavola!',
-    h1Hidden: 'cocina 100% sin gluten en Florencia',
+    h1Hidden: '4 restaurantes con cocina 100% sin gluten en Florencia',
     lead: 'Hay sitio para un plato más, una copa más y otro rato de charla.',
     answer: 'Y todo el placer es 100% sin gluten.',
     since: 'Florencia, desde 1978.',
@@ -655,12 +660,13 @@ const es: Dict = {
     firenzeAlt: 'Florencia vista desde el Jardín de Bóboli: el Duomo y los tejados de la ciudad',
   },
   seo: {
-    title: 'Boboli en Florencia: cocina 100% sin gluten desde 1978',
+    title: 'Boboli en Florencia: 4 restaurantes 100% sin gluten desde 1978',
     copy: (a) => [
       `Hoy nos encuentras en Via Romana y en Via Ghibellina, para ${a('al-bargello', 'una cena')}, ${a('trattoria-1978', 'una comida en la trattoria')}, ${a('la-cantina', 'una copa en la cantina')}, ${a('to-go', 'un bocadillo para llevar')} o ${a('prodotti', 'algo rico para llevarte a casa')}.`,
     ],
     faqTitle: 'Preguntas frecuentes',
     faq: [
+      ['¿Trattoria Boboli es un solo restaurante?', 'No: Trattoria Boboli es un grupo de cuatro locales en Florencia, todos 100% sin gluten, cada uno con su carácter. Trattoria Boboli 1978 para comer y la cocina toscana, Al Bargello para cenar, La Cantina para vino y catas, To-Go para bocadillos y pasta fresca para llevar.'],
       ['¿Toda la carta es sin gluten?', 'Sí, en los cuatro locales. El sin gluten es el punto de partida de la cocina: pasta, pan, bocadillos, salsas y postres nacen en nuestro obrador.'],
       ['¿Dónde comer sin gluten en Florencia?', 'En el Oltrarno, en Via Romana: Trattoria Boboli 1978 Gluten Free en el 45/R, Trattoria Boboli La Cantina Gluten Free en el 60/R y Trattoria Boboli To-Go Gluten Free en el 52. En Santa Croce: Trattoria Boboli Al Bargello Gluten Free, Via Ghibellina 147/R. En los cuatro, toda la carta es sin gluten.'],
       ['¿Hace falta reservar?', 'Es recomendable, sobre todo para cenar y los fines de semana. La Trattoria, el Bargello y la Cantina se reservan online con el botón Reservar; también puedes llamar a cualquier local.'],
@@ -821,15 +827,16 @@ const es: Dict = {
 
 const de: Dict = {
   meta: {
-    homeTitle: 'Glutenfreie Restaurants in Florenz · Trattoria Boboli',
+    homeTitle: '4 glutenfreie Restaurants in Florenz · Trattoria Boboli',
     homeDesc:
-      'Vier Restaurants in Florenz mit 100 % glutenfreier Küche seit 1978, auch bei Zöliakie: Trattoria, Wein und Panini in Oltrarno und Santa Croce. Online reservieren.',
+      'Trattoria Boboli: vier 100 % glutenfreie Restaurants in Florenz seit 1978. Trattoria 1978, La Cantina und To-Go im Oltrarno, Al Bargello in Santa Croce.',
     placeTitle: (id) => (({ 'trattoria-1978': 'Trattoria Boboli 1978 · Glutenfreies Restaurant in Florenz', 'al-bargello': 'Boboli Al Bargello · Glutenfreies Restaurant in Florenz', 'la-cantina': 'Boboli La Cantina · Wein & glutenfreie Küche in Florenz', 'to-go': 'Boboli To-Go · Glutenfreie Panini to go in Florenz' }) as Record<string, string>)[id],
-    placeDesc: (blurb, addr, zone, bookable) => `${blurb} ${addr}, ${zone}, Florenz. Karte 100 % glutenfrei${bookable ? ': online reservieren' : ''}.`,
+    placeDesc: (blurb, addr, zone, bookable) => `${blurb} ${addr}, ${zone}, Florenz. Eines der 4 Boboli-Lokale, alle 100 % glutenfrei${bookable ? ': online reservieren' : ''}.`,
     skip: 'Zum Inhalt',
     orgDesc: 'Florentiner Gastronomiegruppe mit vier Restaurants und eigener Manufaktur: die ganze Küche ist glutenfrei.',
     cuisine: ['Toskanisch', 'Italienisch'],
     keywords: 'glutenfrei, Zöliakie, toskanische Küche, Florenz',
+    listName: 'Die 4 Restaurants der Trattoria Boboli in Florenz',
     menuName: 'Die ganze Karte, glutenfrei',
   },
   nav: {
@@ -856,7 +863,7 @@ const de: Dict = {
   },
   hero: {
     word: 'A tavola!',
-    h1Hidden: '100 % glutenfreie Küche in Florenz',
+    h1Hidden: '4 Restaurants mit 100 % glutenfreier Küche in Florenz',
     lead: 'Da ist noch Platz für einen Teller, ein Glas und ein bisschen Plaudern.',
     answer: 'Und der ganze Genuss ist 100 % glutenfrei.',
     since: 'Florenz, seit 1978.',
@@ -924,12 +931,13 @@ const de: Dict = {
     firenzeAlt: 'Florenz vom Boboli-Garten aus: der Dom und die Dächer der Stadt',
   },
   seo: {
-    title: 'Boboli in Florenz: 100 % glutenfreie Küche seit 1978',
+    title: 'Boboli in Florenz: 4 Restaurants, 100 % glutenfrei seit 1978',
     copy: (a) => [
       `Heute findest du uns in der Via Romana und in der Via Ghibellina: für ${a('al-bargello', 'ein Abendessen')}, ${a('trattoria-1978', 'ein Mittagessen in der Trattoria')}, ${a('la-cantina', 'ein Glas in der Cantina')}, ${a('to-go', 'ein Panino zum Mitnehmen')} oder ${a('prodotti', 'etwas Gutes für zu Hause')}.`,
     ],
     faqTitle: 'Häufige Fragen',
     faq: [
+      ['Ist Trattoria Boboli ein einzelnes Restaurant?', 'Nein: Trattoria Boboli ist eine Gruppe von vier Lokalen in Florenz, alle 100 % glutenfrei, jedes mit eigenem Charakter. Trattoria Boboli 1978 für das Mittagessen und toskanische Küche, Al Bargello für das Abendessen, La Cantina für Wein und Verkostungen, To-Go für Panini und frische Pasta zum Mitnehmen.'],
       ['Ist die ganze Karte glutenfrei?', 'Ja, in allen vier Restaurants. Glutenfrei ist der Ausgangspunkt unserer Küche: Pasta, Brot, Panini, Saucen und Desserts entstehen in unserer eigenen Manufaktur.'],
       ['Wo kann man in Florenz glutenfrei essen?', 'Im Oltrarno, in der Via Romana: Trattoria Boboli 1978 Gluten Free in Nr. 45/R, Trattoria Boboli La Cantina Gluten Free in Nr. 60/R und Trattoria Boboli To-Go Gluten Free in Nr. 52. In Santa Croce: Trattoria Boboli Al Bargello Gluten Free, Via Ghibellina 147/R. In allen vier ist die ganze Karte glutenfrei.'],
       ['Muss ich reservieren?', 'Empfehlenswert, vor allem abends und am Wochenende. Trattoria, Bargello und Cantina reservierst du online über den Button Reservieren; jedes Restaurant ist auch telefonisch erreichbar.'],
@@ -1090,15 +1098,16 @@ const de: Dict = {
 
 const fr: Dict = {
   meta: {
-    homeTitle: 'Restaurants sans gluten à Florence · Trattoria Boboli',
+    homeTitle: '4 restaurants sans gluten à Florence · Trattoria Boboli',
     homeDesc:
-      'Quatre restaurants à Florence, cuisine 100 % sans gluten depuis 1978, aussi pour les cœliaques : trattoria, vin et panini, Oltrarno et Santa Croce. Réservez en ligne.',
+      "Trattoria Boboli : quatre restaurants 100 % sans gluten à Florence depuis 1978. Trattoria 1978, La Cantina et To-Go dans l'Oltrarno, Al Bargello à Santa Croce.",
     placeTitle: (id) => (({ 'trattoria-1978': 'Trattoria Boboli 1978 · Restaurant sans gluten à Florence', 'al-bargello': 'Boboli Al Bargello · Restaurant sans gluten à Florence', 'la-cantina': 'Boboli La Cantina · Vin et cuisine sans gluten à Florence', 'to-go': 'Boboli To-Go · Panini sans gluten à emporter à Florence' }) as Record<string, string>)[id],
-    placeDesc: (blurb, addr, zone, bookable) => `${blurb} ${addr}, ${zone}, Florence. Carte 100 % sans gluten${bookable ? ' : réservation en ligne' : ''}.`,
+    placeDesc: (blurb, addr, zone, bookable) => `${blurb} ${addr}, ${zone}, Florence. L'une des 4 adresses Boboli, toutes 100 % sans gluten${bookable ? ' : réservation en ligne' : ''}.`,
     skip: 'Aller au contenu',
     orgDesc: 'Groupe de restauration florentin avec quatre adresses et son propre atelier de production : toute la cuisine est sans gluten.',
     cuisine: ['Toscane', 'Italienne'],
     keywords: 'sans gluten, cœliaques, cuisine toscane, Florence',
+    listName: 'Les 4 restaurants Trattoria Boboli à Florence',
     menuName: 'Toute la carte, sans gluten',
   },
   nav: {
@@ -1125,7 +1134,7 @@ const fr: Dict = {
   },
   hero: {
     word: 'A tavola!',
-    h1Hidden: 'une cuisine 100 % sans gluten à Florence',
+    h1Hidden: '4 restaurants avec une cuisine 100 % sans gluten à Florence',
     lead: 'Il y a de la place pour une assiette de plus, un verre de plus et encore un brin de causette.',
     answer: 'Et tout le plaisir est 100 % sans gluten.',
     since: 'Florence, depuis 1978.',
@@ -1193,12 +1202,13 @@ const fr: Dict = {
     firenzeAlt: 'Florence vue du jardin de Boboli : le Duomo et les toits de la ville',
   },
   seo: {
-    title: 'Boboli à Florence : cuisine 100 % sans gluten depuis 1978',
+    title: 'Boboli à Florence : 4 restaurants 100 % sans gluten depuis 1978',
     copy: (a) => [
       `Aujourd'hui, tu nous trouves via Romana et via Ghibellina, pour ${a('al-bargello', 'un dîner')}, ${a('trattoria-1978', 'un déjeuner à la trattoria')}, ${a('la-cantina', 'un verre à la cantina')}, ${a('to-go', 'un sandwich à emporter')} ou ${a('prodotti', 'quelque chose de bon à rapporter chez toi')}.`,
     ],
     faqTitle: 'Questions fréquentes',
     faq: [
+      ["Trattoria Boboli, c'est un seul restaurant ?", "Non : Trattoria Boboli est un groupe de quatre adresses à Florence, toutes 100 % sans gluten, chacune avec son caractère. Trattoria Boboli 1978 pour le déjeuner et la cuisine toscane, Al Bargello pour le dîner, La Cantina pour le vin et les dégustations, To-Go pour les sandwichs et les pâtes fraîches à emporter."],
       ['Toute la carte est-elle sans gluten ?', "Oui, dans nos quatre adresses. Le sans gluten est le point de départ de notre cuisine : pâtes, pain, sandwichs, sauces et desserts naissent dans notre atelier."],
       ['Où manger sans gluten à Florence ?', "Dans l'Oltrarno, via Romana : Trattoria Boboli 1978 Gluten Free au 45/R, Trattoria Boboli La Cantina Gluten Free au 60/R et Trattoria Boboli To-Go Gluten Free au 52. À Santa Croce : Trattoria Boboli Al Bargello Gluten Free, via Ghibellina 147/R. Dans les quatre, toute la carte est sans gluten."],
       ['Faut-il réserver ?', "C'est conseillé, surtout le soir et le week-end. La Trattoria, le Bargello et la Cantina se réservent en ligne avec le bouton Réserver ; chaque adresse répond aussi au téléphone."],

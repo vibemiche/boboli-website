@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import Locations from './Locations.astro';
+import BookButton from './BookButton.astro';
+import Reveal from './Reveal.astro';
+import { lp } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import { getLocali } from '../lib/locali';
+import { ui } from '../lib/ui';
+import { SEDI } from '../lib/sedi';
+import { EVENTS_EMAIL } from '../lib/forms';
+import { formatHours } from '../lib/contact';
+import { restaurantSchema, organizationSchema, locationsListSchema, breadcrumbSchema, socialImage } from '../lib/schema';
+
+// «Le nostre 4 sedi»: la pagina che dice, a chi legge e ai motori, che Trattoria
+// Boboli è un gruppo di quattro locali. Mappa ed elenco come in home, poi il
+// confronto. Tutti i dati vengono dalla collection dei locali.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const s = SEDI[lang];
+const site = Astro.site!;
+const path = '/locali/';
+const url = new URL(lp(lang, path), site).href;
+
+const locali = await getLocali(lang);
+const image = await socialImage('hero', site);
+const list = locationsListSchema(locali, lang, t, site);
+
+const jsonLd = [
+  breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp(lang, '/') }, { name: s.label, url: lp(lang, path) }], site),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': url,
+    url,
+    name: s.title,
+    description: s.desc,
+    inLanguage: lang,
+    about: { '@id': new URL(lp('it', '/'), site).href + '#organization' },
+    mainEntity: { '@id': list['@id'] },
+  },
+  list,
+  organizationSchema(t, lang, site, locali),
+  ...(await Promise.all(locali.map(async (l) => restaurantSchema(l, lang, t, site, await socialImage(`locali/${l.id}`, site))))),
+];
+
+const also = (id: string, smartbox: boolean, order: boolean) =>
+  [order && s.takeaway, id in EVENTS_EMAIL && s.events, smartbox && s.smartbox].filter(Boolean) as string[];
+---
+<Base lang={lang} path={path} title={s.title} description={s.desc} image={image} jsonLd={jsonLd}>
+  <article class="sedi">
+    <header class="join sedi__head">
+      <nav class="u-label place__crumb" aria-label={t.place.crumb}>
+        <a href={lp(lang, '/')}>Boboli</a> › <span aria-current="page">{s.label}</span>
+      </nav>
+      <div class="join__head join__head--wide">
+        <div>
+          <h1 class="h1-stack">
+            <span class="u-label join__kicker">{s.kicker}</span>
+            <span class="join__title">{s.h1}</span>
+          </h1>
+          <p class="join__lead sedi__lead">{s.lead}</p>
+        </div>
+      </div>
+    </header>
+
+    <Locations lang={lang} locali={locali} title={s.mapTitle} sub={s.mapSub} extras={false} />
+
+    <section class="sedi__compare" aria-labelledby="confronto">
+      <h2 class="sedi__title" id="confronto">{s.compareTitle}</h2>
+      <p class="sedi__sub">{s.compareSub}</p>
+      <table class="sedi__table" data-reveal>
+        <caption class="sr-only">{s.caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{s.cols.place}</th>
+            <th scope="col">{s.cols.where}</th>
+            <th scope="col">{s.cols.why}</th>
+            <th scope="col">{s.cols.hours}</th>
+            <th scope="col">{s.cols.price}</th>
+            <th scope="col">{s.cols.also}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {locali.map((l) => (
+            <tr>
+              <th scope="row" class="sedi__place">
+                <span class="sedi__civic" aria-hidden="true">{l.civic}</span>
+                <a class="sedi__name" href={lp(lang, `/locali/${l.id}/`)}>{l.nameShort}</a>
+                <span class="sedi__actions">
+                  <BookButton lang={lang} locale={l} class="btn--ink" />
+                  <a class="link-more" href={lp(lang, `/locali/${l.id}/`)}>{s.more} &rarr;</a>
+                </span>
+              </th>
+              <td data-label={s.cols.where}><div>{l.street}<br />{l.zone}{l.phone && <><br /><span class="sedi__muted">{l.phone}</span></>}</div></td>
+              <td data-label={s.cols.why}><div>{l.blurb}</div></td>
+              <td data-label={s.cols.hours}><div>{formatHours(l.hours, t.hours).map((h) => <span class="sedi__line">{h}</span>)}</div></td>
+              <td data-label={s.cols.price}><div>{l.priceRange ?? '—'}</div></td>
+              <td data-label={s.cols.also}><div>
+                {l.bookable && <span class="sedi__line">{s.booking}</span>}
+                {also(l.id, l.smartbox, l.orderUrl !== null).map((x) => <span class="sedi__line">{x}</span>)}
+              </div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </article>
+  <Reveal />
+</Base>

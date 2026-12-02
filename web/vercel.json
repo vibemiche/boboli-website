@@ -200,7 +200,7 @@
     },
     {
       "source": "/it/(prenotazioni|sedi|contatti)/(.*)",
-      "destination": "/#locali",
+      "destination": "/locali/",
       "permanent": true
     },
     {
@@ -209,8 +209,13 @@
       "permanent": true
     },
     {
-      "source": "/:lang(en|es|de|fr)/(reservation|reservations|reservas|reservierungen|locations|ubicaciones|standorte|etablissements|contact|contacto|kontakt)/(.*)",
-      "destination": "/:lang/#locali",
+      "source": "/es/(reservation|reservations|reservas|reservierungen|locations|ubicaciones|standorte|etablissements|contact|contacto|kontakt)/(.*)",
+      "destination": "/es/restaurantes/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|de|fr)/(reservation|reservations|reservas|reservierungen|locations|ubicaciones|standorte|etablissements|contact|contacto|kontakt)/(.*)",
+      "destination": "/:lang/restaurants/",
       "permanent": true
     },
     {

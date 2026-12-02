@@ -14,6 +14,7 @@ import { telHref, formatHours, directionsUrl } from '../lib/contact';
 import { guideOfLocale, GLUTEN_FREE_GUIDE } from '../lib/guides';
 import { findSeries } from '../lib/images';
 import { restaurantSchema, breadcrumbSchema, socialImage } from '../lib/schema';
+import { SEDI } from '../lib/sedi';
 
 interface Props { lang: Lang; id: string }
 const { lang, id } = Astro.props;
@@ -34,7 +35,7 @@ const gallery = findSeries(`locali/${l.id}`)
 
 const jsonLd = [
   restaurantSchema(l, lang, t, site, image),
-  breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp(lang, '/') }, { name: l.nameShort, url: lp(lang, path) }], site),
+  breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp(lang, '/') }, { name: SEDI[lang].label, url: lp(lang, '/locali/') }, { name: l.nameShort, url: lp(lang, path) }], site),
 ];
 ---
 <Base
@@ -48,7 +49,7 @@ const jsonLd = [
   <article class="place">
     <FormatBlock lang={lang} locale={l} {...tone} level="h1" more={false} priority>
       <nav slot="crumb" class="u-label place__crumb" aria-label={t.place.crumb}>
-        <a href={lp(lang, '/')}>Boboli</a> <span aria-hidden="true">›</span> <span aria-current="page">{l.nameShort}</span>
+        <a href={lp(lang, '/')}>Boboli</a> <span aria-hidden="true">›</span> <a href={lp(lang, '/locali/')}>{SEDI[lang].label}</a> <span aria-hidden="true">›</span> <span aria-current="page">{l.nameShort}</span>
       </nav>
       <Fragment slot="actions">
         {l.bookable && l.phone && <a class="btn btn--ghost" href={telHref(l.phone)}>{t.book.call}</a>}

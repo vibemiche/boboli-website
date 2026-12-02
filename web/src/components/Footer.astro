@@ -10,6 +10,7 @@ import { LEGAL, legalAddress } from '../lib/legal';
 import { tracking } from '../lib/tracking';
 import { MAIN_GUIDES } from '../lib/guides';
 import { ABOUT } from '../lib/about';
+import { SEDI } from '../lib/sedi';
 
 interface Props { lang: Lang; locali: Locale[]; path: string; langs?: readonly Lang[] }
 const { lang, locali, path, langs } = Astro.props;
@@ -34,6 +35,7 @@ const columns = [
   {
     title: t.footer.discover,
     links: [
+      { label: SEDI[lang].label, path: '/locali/' },
       { label: ABOUT[lang].label, path: '/chi-siamo/' },
       { label: t.footer.links.lab, path: '/#laboratorio' },
       { label: t.footer.links.manifesto, path: '/#manifesto' },

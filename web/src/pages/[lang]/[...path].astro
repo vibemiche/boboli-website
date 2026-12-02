@@ -7,7 +7,7 @@ import JobsPage from '../../components/JobsPage.astro';
 import SmartboxPage from '../../components/SmartboxPage.astro';
 import AboutPage from '../../components/AboutPage.astro';
 import PlacePage from '../../components/PlacePage.astro';
-import ShortLink from '../../components/ShortLink.astro';
+import LocationsPage from '../../components/LocationsPage.astro';
 import GuidePage from '../../components/GuidePage.astro';
 import BlogIndex from '../../components/BlogIndex.astro';
 import BlogPost from '../../components/BlogPost.astro';
@@ -21,7 +21,7 @@ import type { Lang } from '../../lib/i18n';
 // (`/en/restaurants/to-go/`): qui si parte dal percorso italiano e `localPath`
 // dice dove pubblicarlo. Le pagine italiane hanno ciascuna il suo file.
 type Page =
-  | { kind: 'home' | 'menu' | 'events' | 'jobs' | 'smartbox' | 'short' | 'about' }
+  | { kind: 'home' | 'menu' | 'events' | 'jobs' | 'smartbox' | 'locations' | 'about' }
   | { kind: 'place'; id: string }
   | { kind: 'guide'; guide: Guide }
   | { kind: 'blog' }
@@ -36,7 +36,7 @@ export async function getStaticPaths() {
     ['/lavora-con-noi/', { kind: 'jobs' }],
     ['/smartbox/', { kind: 'smartbox' }],
     ['/chi-siamo/', { kind: 'about' }],
-    ['/locali/', { kind: 'short' }],
+    ['/locali/', { kind: 'locations' }],
     ...locali.map((l) => [`/locali/${l.id}/`, { kind: 'place', id: l.id }] as [string, Page]),
     ...GUIDES.map((guide) => [guide.path, { kind: 'guide', guide }] as [string, Page]),
   ];
@@ -61,7 +61,7 @@ const page = Astro.props.page as Page;
 {page.kind === 'jobs' && <JobsPage lang={lang} />}
 {page.kind === 'smartbox' && <SmartboxPage lang={lang} />}
 {page.kind === 'about' && <AboutPage lang={lang} />}
-{page.kind === 'short' && <ShortLink lang={lang} to="/#locali" />}
+{page.kind === 'locations' && <LocationsPage lang={lang} />}
 {page.kind === 'place' && <PlacePage lang={lang} id={page.id} />}
 {page.kind === 'guide' && <GuidePage lang={lang} guide={page.guide} />}
 {page.kind === 'blog' && <BlogIndex lang={lang} />}

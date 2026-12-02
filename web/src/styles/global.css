@@ -1529,3 +1529,41 @@ input[type="file"].field__input::file-selector-button{
   .about__story{grid-template-columns:1fr}
   .about__archive{max-width:320px}
 }
+
+/* ── Le nostre 4 sedi (/locali/) ─────────────────────────────────────────
+   Testata come Chi siamo, poi mappa ed elenco della home, poi il confronto:
+   una riga per sede su desktop, una scheda per sede sotto i 900px. */
+.sedi__head{padding-bottom:clamp(32px,4.5vw,70px)}
+.sedi__lead{max-width:44ch}
+.sedi__compare{padding:var(--section-y) var(--gutter)}
+.sedi__title{max-width:16ch;margin-bottom:16px;font-weight:700;font-size:clamp(34px,5.19vw,82px);line-height:.94;letter-spacing:-.03em}
+.sedi__sub{max-width:52ch;margin-bottom:clamp(24px,3vw,44px);color:var(--kicker);font-size:var(--body-lg);line-height:1.5}
+.sedi__table{width:100%;border-collapse:collapse;font-size:var(--body);line-height:1.45}
+.sedi__table thead th{
+  padding:0 16px 12px 0;text-align:left;vertical-align:bottom;
+  font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--kicker);
+  border-bottom:1px solid var(--ink);
+}
+.sedi__table tbody :is(th,td){padding:22px 16px 22px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);font-weight:400}
+.sedi__table tbody td:nth-child(3){max-width:30ch}
+.sedi__place{width:26%}
+.sedi__civic{display:block;font-weight:700;font-size:clamp(26px,3.2vw,50px);line-height:1;letter-spacing:-.03em;color:var(--terracotta);text-transform:uppercase}
+.sedi__name{display:block;margin-top:6px;font-weight:700;font-size:clamp(17px,1.6vw,24px);line-height:1.08;letter-spacing:-.03em}
+.sedi__name:hover{color:var(--terracotta)}
+.sedi__actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+.sedi__actions .btn{padding:10px 18px}
+.sedi__line{display:block}
+.sedi__muted{color:var(--kicker)}
+@media (max-width:900px){
+  .sedi__table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .sedi__table,.sedi__table tbody,.sedi__table tr,.sedi__table :is(th,td){display:block;width:auto}
+  .sedi__table tr{padding:22px 0;border-top:1px solid var(--ink)}
+  .sedi__table tbody :is(th,td){padding:0;border:0}
+  .sedi__table tbody td{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+  .sedi__table tbody td::before{
+    content:attr(data-label);padding-top:3px;
+    font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--kicker);
+  }
+  .sedi__place{padding-bottom:14px!important}
+  .sedi__table tbody td:nth-child(3){max-width:none}
+}

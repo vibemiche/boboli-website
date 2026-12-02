@@ -9,13 +9,17 @@ import type { Locale } from '../lib/locali';
 import { ui } from '../lib/ui';
 import { telHref, formatHours } from '../lib/contact';
 
-interface Props { lang: Lang; locali: Locale[] }
-const { lang, locali } = Astro.props;
+// In home la sezione ha anche il rimando agli eventi e la foto di Firenze; nella
+// pagina delle sedi (`extras={false}`) restano titolo, mappa ed elenco.
+interface Props { lang: Lang; locali: Locale[]; title?: string; sub?: string; extras?: boolean }
+const { lang, locali, extras = true } = Astro.props;
 const t = ui[lang];
+const title = Astro.props.title ?? t.locations.title;
+const sub = Astro.props.sub ?? t.locations.sub;
 ---
 <section class="locations" id="locali">
-  <h2 class="locations__title">{t.locations.title}</h2>
-  <p class="locations__sub">{t.locations.sub}</p>
+  <h2 class="locations__title">{title}</h2>
+  <p class="locations__sub">{sub}</p>
   <div class="locations__grid" data-reveal>
     <LocalMap lang={lang} locali={locali} />
     <ul class="locations__list">
@@ -37,13 +41,13 @@ const t = ui[lang];
       ))}
     </ul>
   </div>
-  <a class="events-teaser" href={lp(lang, '/eventi/')} data-reveal>
+  {extras && <a class="events-teaser" href={lp(lang, '/eventi/')} data-reveal>
     <span class="u-label events-teaser__kicker">{t.events.kicker}</span>
     <span class="events-teaser__title">{t.events.h1}</span>
     <span class="events-teaser__text">{t.events.occasions.join(' · ')}</span>
     <span class="link-more events-teaser__cta">{t.events.cta} &rarr;</span>
-  </a>
-  <figure class="locations__firenze">
+  </a>}
+  {extras && <figure class="locations__firenze">
     <Figure
       slot="firenze"
       class="locations__firenze-img"
@@ -53,5 +57,5 @@ const t = ui[lang];
       sizes="100vw"
     />
     <figcaption class="locations__firenze-caption">{t.locations.firenzeCaption}</figcaption>
-  </figure>
+  </figure>}
 </section>

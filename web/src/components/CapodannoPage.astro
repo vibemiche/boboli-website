@@ -6,7 +6,7 @@ import type { Lang } from '../lib/i18n';
 import { getLocali } from '../lib/locali';
 import { telHref } from '../lib/contact';
 import { ratingsOf } from '../lib/reviews';
-import { CAPODANNO, CAPODANNO_TEXT } from '../lib/capodanno';
+import { CAPODANNO, CAPODANNO_TEXT, COURSE_PHOTOS, COURSE_TEASE, COURSE_ALT } from '../lib/capodanno';
 import { breadcrumbSchema, faqSchema, socialImage } from '../lib/schema';
 
 // La landing del Cenone di Capodanno: una sola azione, prenotare. Tutto il
@@ -72,7 +72,7 @@ const jsonLd = [
           <span class="nye-price__meta"><b>{c.perPerson}</b>{c.included}</span>
         </div>
         <div class="nye-hero__ctas nye-rise" style="--d:5">
-          <a class="nye-btn nye-btn--gold" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
+          <a class="nye-btn nye-btn--primary" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
           <a class="nye-btn nye-btn--line" href="#menu-cenone">{c.ctaMenu}</a>
         </div>
         <div class="nye-count nye-rise" style="--d:6" data-count aria-live="off">
@@ -100,33 +100,42 @@ const jsonLd = [
       {c.proofs.map((p) => <li>{p}</li>)}
     </ul>
 
-    {/* ── Il menu ── */}
+    {/* ── Il menu: una portata per riga, la foto grande accanto. Si legge come
+         una cena che si apparecchia mentre scorri. ── */}
     <section class="nye-menu" id="menu-cenone" aria-labelledby="nye-menu-title">
-      <div class="nye-card" data-reveal>
+      <div class="nye-menu__head">
         <p class="u-label nye__kicker">{c.menuKicker}</p>
         <h2 class="nye-menu__title" id="nye-menu-title">{c.menuTitle}</h2>
-        <ol class="nye-courses">
-          {c.courses.map((k, i) => (
-            <li class="nye-course">
+        <p class="u-label nye-menu__note">{c.menuNote}</p>
+      </div>
+      <ol class="nye-courses">
+        {c.courses.map((k, i) => (
+          <li class:list={['nye-course', { 'nye-course--photo': COURSE_PHOTOS[i], 'nye-course--flip': i % 2 === 1 }]} data-reveal>
+            <div class="nye-course__media">
+              {COURSE_PHOTOS[i] ? (
+                <Figure class="nye-course__photo" slot={COURSE_PHOTOS[i]!} alt={COURSE_ALT[lang][i] ?? k.name} label="" widths={[640, 960, 1400]} sizes="(max-width: 900px) 100vw, 55vw" />
+              ) : (
+                k.seal && <Figure class="nye-course__seal" slot={k.seal} alt="" label="" widths={[320, 480]} sizes="(max-width: 900px) 60vw, 300px" />
+              )}
+            </div>
+            <div class="nye-course__body">
               <span class="nye-course__num" aria-hidden="true">{roman[i]}</span>
-              <div class="nye-course__body">
-                <h3 class="nye-course__name">{k.name}</h3>
-                {k.text && <p>{k.text}</p>}
-                {k.sides && (
-                  <dl class="nye-course__sides">
-                    {k.sides.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}
-                  </dl>
-                )}
-              </div>
-              {k.seal && <Figure class="nye-course__seal" slot={k.seal} alt="" label="" widths={[160, 240]} sizes="120px" />}
-            </li>
-          ))}
-        </ol>
-        <p class="nye-card__foot">
-          <span>{c.included}</span>
-          <span class="nye-card__price">{c.price} <small>{c.perPerson}</small></span>
-        </p>
-        <p class="u-label nye-card__note">{c.menuNote}</p>
+              <h3 class="nye-course__name">{k.name}</h3>
+              <p class="nye-course__tease">{COURSE_TEASE[lang][i]}</p>
+              {k.text && <p class="nye-course__text">{k.text}</p>}
+              {k.sides && (
+                <dl class="nye-course__sides">
+                  {k.sides.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}
+                </dl>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="nye-bill" data-reveal>
+        <span class="nye-bill__price">{c.price}</span>
+        <span class="nye-bill__meta"><b>{c.perPerson}</b>{c.included}</span>
+        <a class="nye-btn nye-btn--wine" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
       </div>
     </section>
 
@@ -144,7 +153,7 @@ const jsonLd = [
               <h3 class="nye-venue__name"><a href={lp(lang, `/locali/${v.id}/`)}>{v.nameShort}</a></h3>
               <p class="nye-venue__addr">{v.street}, {v.postalCode} {v.city} · {v.zone}</p>
               {v.ratings[0] && <p class="nye-venue__rate">★ {dec.format(v.ratings[0].rating)} {v.ratings[0].name} · {int.format(v.ratings[0].count)} {c.reviewsCount}</p>}
-              <a class="nye-btn nye-btn--ink" href="#prenota-cenone" data-nye-book data-pick={v.id}>{c.ctaBook}</a>
+              <a class="nye-btn nye-btn--primary" href="#prenota-cenone" data-nye-book data-pick={v.id}>{c.ctaBook}</a>
             </div>
           </article>
         ))}
@@ -183,7 +192,7 @@ const jsonLd = [
               <div class="nye-booker__soon">
                 <p>{c.bookSoon}</p>
                 {v.phone && (
-                  <a class="nye-btn nye-btn--gold nye-booker__tel" href={telHref(v.phone)}>
+                  <a class="nye-btn nye-btn--primary nye-booker__tel" href={telHref(v.phone)}>
                     {c.bookCall(v.nameShort.replace(/ Gluten Free$/, ''))}<span>{v.phone}</span>
                   </a>
                 )}
@@ -239,7 +248,7 @@ const jsonLd = [
       <div class="nye-hero__sky" aria-hidden="true"></div>
       <h2 class="nye-final__title">{c.finalTitle}</h2>
       <p class="u-label nye-final__sub">{c.finalSub}</p>
-      <a class="nye-btn nye-btn--gold" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
+      <a class="nye-btn nye-btn--primary" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
       <p class="nye-over" hidden data-over>{c.over}</p>
     </section>
 

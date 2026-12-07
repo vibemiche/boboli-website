@@ -64,7 +64,8 @@ export interface CapodannoText {
   eventName: string;
 }
 
-const SEALS = ['illustrazioni/antipasti', 'illustrazioni/pasta', 'illustrazioni/carne', null, 'illustrazioni/dolci'];
+// niente illustrazione del dolce: quella del sito è un tiramisù, qui c'è il panettone
+const SEALS = ['illustrazioni/antipasti', 'illustrazioni/pasta', 'illustrazioni/carne', null, null];
 
 export const CAPODANNO_TEXT: Record<Lang, CapodannoText> = {
   it: {
@@ -367,4 +368,55 @@ export const CAPODANNO_TEXT: Record<Lang, CapodannoText> = {
     over: "Le réveillon est passé : merci à tous ceux qui l'ont fêté avec nous.",
     eventName: 'Réveillon du Nouvel An 100 % sans gluten',
   },
+};
+
+/** La foto di ogni portata, dove ce n'è una vera di quel piatto o di come nasce; altrimenti l'illustrazione. */
+export const COURSE_PHOTOS: (string | null)[] = ['locali/trattoria-1978-2-tagliere', 'hero', 'piatti/1-bistecca', null, null];
+
+/** Una riga per portata, per far venire fame: solo cose vere del piatto. */
+export const COURSE_TEASE: Record<Lang, string[]> = {
+  it: [
+    'Il tagliere che apre ogni festa toscana.',
+    'Larghe, tirate nel nostro laboratorio, fatte per raccogliere tutto il ragù.',
+    'Alla brace, crosta scura fuori e cuore rosso dentro, come vuole Firenze.',
+    'Patate dorate e caponata con olive e origano, accanto alla bistecca.',
+    "Cioccolato e crema: l'ultimo dolce dell'anno.",
+  ],
+  en: [
+    'The board that opens every Tuscan feast.',
+    'Wide ribbons rolled in our workshop, made to hold every bit of the ragù.',
+    'Grilled over embers, dark crust outside and red at heart, the Florentine way.',
+    'Golden potatoes and caponata with olives and oregano, next to the steak.',
+    'Chocolate and cream: the last dessert of the year.',
+  ],
+  es: [
+    'La tabla que abre cada fiesta toscana.',
+    'Anchas, estiradas en nuestro obrador, hechas para recoger todo el ragú.',
+    'A la brasa, costra oscura por fuera y roja por dentro, como manda Florencia.',
+    'Patatas doradas y caponata con aceitunas y orégano, junto al bistec.',
+    'Chocolate y crema: el último postre del año.',
+  ],
+  de: [
+    'Das Brett, mit dem jedes toskanische Fest beginnt.',
+    'Breite Bänder aus unserer Manufaktur, gemacht, um das ganze Ragout aufzunehmen.',
+    'Über Glut gegrillt, außen dunkle Kruste, innen rot – wie es Florenz verlangt.',
+    'Goldene Kartoffeln und Caponata mit Oliven und Oregano, neben der Bistecca.',
+    'Schokolade und Creme: das letzte Dessert des Jahres.',
+  ],
+  fr: [
+    'La planche qui ouvre chaque fête toscane.',
+    "Larges rubans abaissés dans notre atelier, faits pour retenir tout le ragoût.",
+    "Grillée sur la braise, croûte sombre dehors et cœur rouge dedans, comme le veut Florence.",
+    'Pommes de terre dorées et caponata aux olives et à l’origan, à côté de la bistecca.',
+    "Chocolat et crème : le dernier dessert de l'année.",
+  ],
+};
+
+/** Didascalie (alt) delle foto delle portate. */
+export const COURSE_ALT: Record<Lang, (string | null)[]> = {
+  it: ['Tagliere di salumi toscani, pecorino e crostini con un bicchiere di Chianti', 'Una cuoca di Boboli stende a mano la pasta fresca senza glutine nel laboratorio', 'La bistecca fiorentina alla brace, tagliata e servita al sangue', null, null],
+  en: ['A board of Tuscan cured meats, pecorino and crostini with a glass of Chianti', 'A Boboli cook rolling out fresh gluten-free pasta by hand in the workshop', 'Florentine steak grilled over embers, sliced and served rare', null, null],
+  es: ['Tabla de embutidos toscanos, pecorino y crostini con una copa de Chianti', 'Una cocinera de Boboli estira a mano pasta fresca sin gluten en el obrador', 'El bistec florentino a la brasa, cortado y servido poco hecho', null, null],
+  de: ['Brett mit toskanischer Salami, Pecorino und Crostini zu einem Glas Chianti', 'Eine Köchin von Boboli rollt frische glutenfreie Pasta in der Manufaktur aus', 'Bistecca fiorentina über Glut gegrillt, aufgeschnitten und blutig serviert', null, null],
+  fr: ['Planche de charcuterie toscane, pecorino et crostini avec un verre de Chianti', 'Une cuisinière de Boboli abaisse à la main des pâtes fraîches sans gluten dans l’atelier', 'Bistecca fiorentina grillée sur la braise, tranchée et servie saignante', null, null],
 };

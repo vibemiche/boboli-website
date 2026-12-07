@@ -1,0 +1,333 @@
+---
+import Base from '../layouts/Base.astro';
+import Figure from './Figure.astro';
+import { lp, OG_LOCALE } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import { getLocali } from '../lib/locali';
+import { telHref } from '../lib/contact';
+import { ratingsOf } from '../lib/reviews';
+import { CAPODANNO, CAPODANNO_TEXT } from '../lib/capodanno';
+import { breadcrumbSchema, faqSchema, socialImage } from '../lib/schema';
+
+// La landing del Cenone di Capodanno: una sola azione, prenotare. Tutto il
+// resto (menu, sale, recensioni, domande) serve a togliere i dubbi prima.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = CAPODANNO_TEXT[lang];
+const site = Astro.site!;
+const path = '/capodanno/';
+const url = new URL(lp(lang, path), site).href;
+const locale = OG_LOCALE[lang].replace('_', '-');
+const int = new Intl.NumberFormat(locale);
+const dec = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+const all = await getLocali(lang);
+const venues = CAPODANNO.venues.map((v) => ({ ...all.find((l) => l.id === v.id)!, nyeUrl: v.bookingUrl, ratings: ratingsOf(v.id) }));
+const image = await socialImage('piatti/1-bistecca', site);
+const roman = ['I', 'II', 'III', 'IV', 'V'];
+
+const jsonLd = [
+  breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp(lang, '/') }, { name: c.label, url: lp(lang, path) }], site),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FoodEvent',
+    name: c.eventName,
+    description: c.desc,
+    url,
+    inLanguage: lang,
+    startDate: CAPODANNO.date,
+    endDate: CAPODANNO.date,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    ...(image ? { image } : {}),
+    location: venues.map((v) => ({
+      '@type': 'Restaurant',
+      '@id': new URL(lp('it', `/locali/${v.id}/`), site).href + '#restaurant',
+      name: v.nameLegal,
+      address: { '@type': 'PostalAddress', streetAddress: v.street, postalCode: v.postalCode, addressLocality: v.city, addressCountry: 'IT' },
+    })),
+    offers: { '@type': 'Offer', price: CAPODANNO.price, priceCurrency: 'EUR', url },
+    organizer: { '@type': 'Organization', '@id': new URL(lp('it', '/'), site).href + '#organization', name: 'Trattoria Boboli', url: new URL(lp(lang, '/'), site).href },
+  },
+  faqSchema(c.faq),
+];
+---
+<Base lang={lang} path={path} title={c.title} description={c.desc} image={image} jsonLd={jsonLd}>
+  <article class="nye" data-midnight={CAPODANNO.midnight}>
+    {/* ── Apertura: cosa, quando, quanto, e il pulsante ── */}
+    <header class="nye-hero">
+      <div class="nye-hero__sky" aria-hidden="true"></div>
+      <div class="nye-hero__text">
+        <nav class="u-label nye__crumb" aria-label="Breadcrumb">
+          <a href={lp(lang, '/')}>Boboli</a> › <span aria-current="page">{c.label}</span>
+        </nav>
+        <p class="u-label nye__kicker nye-rise" style="--d:0">{c.kicker}</p>
+        <h1 class="nye-hero__title">
+          <span class="nye-rise" style="--d:1">{c.h1[0]}</span>
+          <span class="nye-hero__gold nye-rise" style="--d:2">{c.h1[1]}</span>
+        </h1>
+        <p class="nye-hero__lead nye-rise" style="--d:3">{c.lead}</p>
+        <div class="nye-price nye-rise" style="--d:4">
+          <span class="nye-price__num">{c.price}</span>
+          <span class="nye-price__meta"><b>{c.perPerson}</b>{c.included}</span>
+        </div>
+        <div class="nye-hero__ctas nye-rise" style="--d:5">
+          <a class="nye-btn nye-btn--gold" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
+          <a class="nye-btn nye-btn--line" href="#menu-cenone">{c.ctaMenu}</a>
+        </div>
+        <div class="nye-count nye-rise" style="--d:6" data-count aria-live="off">
+          <span class="u-label nye-count__label">{c.countdown.before}</span>
+          <span class="nye-count__units">
+            <span><b data-u="d">––</b>{c.countdown.days}</span>
+            <span><b data-u="h">––</b>{c.countdown.hours}</span>
+            <span><b data-u="m">––</b>{c.countdown.minutes}</span>
+          </span>
+          <span class="nye-count__after" hidden>{c.countdown.after}</span>
+        </div>
+      </div>
+      <div class="nye-hero__media">
+        <div class="nye-arch">
+          <Figure slot="piatti/1-bistecca" alt={c.courses[2].name} label="" widths={[480, 800, 1200]} sizes="(max-width: 900px) 80vw, 40vw" priority />
+        </div>
+        <svg class="nye-seal" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="nye-ring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
+          <text><textPath href="#nye-ring" textLength="500">{`${c.menuNote.replace(/\.$/, '')} · 31.12.2026 · `}</textPath></text>
+        </svg>
+      </div>
+    </header>
+
+    <ul class="nye-proofs" aria-label={c.menuNote}>
+      {c.proofs.map((p) => <li>{p}</li>)}
+    </ul>
+
+    {/* ── Il menu ── */}
+    <section class="nye-menu" id="menu-cenone" aria-labelledby="nye-menu-title">
+      <div class="nye-card" data-reveal>
+        <p class="u-label nye__kicker">{c.menuKicker}</p>
+        <h2 class="nye-menu__title" id="nye-menu-title">{c.menuTitle}</h2>
+        <ol class="nye-courses">
+          {c.courses.map((k, i) => (
+            <li class="nye-course">
+              <span class="nye-course__num" aria-hidden="true">{roman[i]}</span>
+              <div class="nye-course__body">
+                <h3 class="nye-course__name">{k.name}</h3>
+                {k.text && <p>{k.text}</p>}
+                {k.sides && (
+                  <dl class="nye-course__sides">
+                    {k.sides.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}
+                  </dl>
+                )}
+              </div>
+              {k.seal && <Figure class="nye-course__seal" slot={k.seal} alt="" label="" widths={[160, 240]} sizes="120px" />}
+            </li>
+          ))}
+        </ol>
+        <p class="nye-card__foot">
+          <span>{c.included}</span>
+          <span class="nye-card__price">{c.price} <small>{c.perPerson}</small></span>
+        </p>
+        <p class="u-label nye-card__note">{c.menuNote}</p>
+      </div>
+    </section>
+
+    {/* ── Le sale ── */}
+    <section class="nye-where" aria-labelledby="nye-where-title">
+      <p class="u-label nye__kicker">{c.whereKicker}</p>
+      <h2 class="nye-h2" id="nye-where-title">{c.whereTitle}</h2>
+      <p class="nye-sub">{c.whereSub}</p>
+      <div class="nye-venues">
+        {venues.map((v) => (
+          <article class="nye-venue" data-reveal>
+            <Figure class="nye-venue__img" slot={`locali/${v.id}`} alt={v.imageAlt} label="" widths={[640, 960, 1280]} sizes="(max-width: 900px) 100vw, 45vw" />
+            <div class="nye-venue__body">
+              <span class="nye-venue__civic" aria-hidden="true">{v.civic}</span>
+              <h3 class="nye-venue__name"><a href={lp(lang, `/locali/${v.id}/`)}>{v.nameShort}</a></h3>
+              <p class="nye-venue__addr">{v.street}, {v.postalCode} {v.city} · {v.zone}</p>
+              {v.ratings[0] && <p class="nye-venue__rate">★ {dec.format(v.ratings[0].rating)} {v.ratings[0].name} · {int.format(v.ratings[0].count)} {c.reviewsCount}</p>}
+              <a class="nye-btn nye-btn--ink" href="#prenota-cenone" data-nye-book data-pick={v.id}>{c.ctaBook}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {/* ── Come si prenota, e la prenotazione ── */}
+    <section class="nye-book" id="prenota-cenone" aria-labelledby="nye-book-title">
+      <div class="nye-book__intro">
+        <p class="u-label nye__kicker">{c.howKicker}</p>
+        <h2 class="nye-h2" id="nye-book-title">{c.howTitle}</h2>
+        <ol class="nye-steps">
+          {c.steps.map(([h, p], i) => (
+            <li><span class="nye-steps__n" aria-hidden="true">{i + 1}</span><b>{h}</b><span>{p}</span></li>
+          ))}
+        </ol>
+      </div>
+      <div class="nye-booker">
+        <p class="u-label nye-booker__label" id="nye-pick">{c.bookPick}</p>
+        <div class="nye-booker__tabs" role="group" aria-labelledby="nye-pick">
+          {venues.map((v, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-venue={v.id}>
+              <b>{v.nameShort.replace(/ Gluten Free$/, '')}</b>
+              <span>{v.street}</span>
+            </button>
+          ))}
+        </div>
+        {venues.map((v, i) => (
+          <div class="nye-booker__panel" data-panel={v.id} hidden={i !== 0}>
+            {v.nyeUrl ? (
+              <>
+                <div class="nye-booker__frame" data-src={v.nyeUrl} data-title={c.bookWidget(v.nameShort)}></div>
+                <a class="nye-booker__open" href={v.nyeUrl} target="_blank" rel="noopener">{c.bookOpen} &#8599;</a>
+              </>
+            ) : (
+              <div class="nye-booker__soon">
+                <p>{c.bookSoon}</p>
+                {v.phone && (
+                  <a class="nye-btn nye-btn--gold nye-booker__tel" href={telHref(v.phone)}>
+                    {c.bookCall(v.nameShort.replace(/ Gluten Free$/, ''))}<span>{v.phone}</span>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* ── Recensioni ── */}
+    <section class="nye-reviews" aria-labelledby="nye-rev-title">
+      <p class="u-label nye__kicker">{c.reviewsKicker}</p>
+      <h2 class="nye-h2" id="nye-rev-title">{c.reviewsTitle}</h2>
+      <p class="nye-sub">{c.reviewsSub}</p>
+      <div class="nye-rev-grid">
+        {venues.map((v) => (
+          <div class="nye-rev" data-reveal>
+            <h3 class="nye-rev__name">{v.nameShort}</h3>
+            <ul>
+              {v.ratings.map((r) => (
+                <li style={`--score:${r.rating / r.scale}`}>
+                  <span class="u-label">{r.name}</span>
+                  <span class="nye-rev__score">{dec.format(r.rating)}<small>/{r.scale}</small></span>
+                  <span class="nye-rev__bar" aria-hidden="true"></span>
+                  <span class="nye-rev__count">{int.format(r.count)} {c.reviewsCount}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* ── Domande ── */}
+    <section class="nye-faq" aria-labelledby="nye-faq-title">
+      <div>
+        <p class="u-label nye__kicker">{c.faqKicker}</p>
+        <h2 class="nye-h2" id="nye-faq-title">{c.faqTitle}</h2>
+      </div>
+      <div class="nye-faq__list">
+        {c.faq.map(([q, a], i) => (
+          <details open={i === 0}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {/* ── Chiusura ── */}
+    <section class="nye-final">
+      <div class="nye-hero__sky" aria-hidden="true"></div>
+      <h2 class="nye-final__title">{c.finalTitle}</h2>
+      <p class="u-label nye-final__sub">{c.finalSub}</p>
+      <a class="nye-btn nye-btn--gold" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
+      <p class="nye-over" hidden data-over>{c.over}</p>
+    </section>
+
+    <a class="nye-sticky" href="#prenota-cenone" data-nye-book data-sticky>{c.sticky} <span aria-hidden="true">→</span></a>
+  </article>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.nye');
+  if (root) {
+    // Conto alla rovescia fino alla mezzanotte di Firenze.
+    const midnight = new Date(root.dataset.midnight!).getTime();
+    const box = root.querySelector<HTMLElement>('[data-count]');
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const tick = () => {
+      const left = midnight - Date.now();
+      if (!box) return;
+      if (left <= 0) {
+        box.querySelector<HTMLElement>('.nye-count__units')!.hidden = true;
+        box.querySelector<HTMLElement>('.nye-count__label')!.hidden = true;
+        box.querySelector<HTMLElement>('.nye-count__after')!.hidden = false;
+        // passato il primo dell'anno la pagina resta, ma senza invito a prenotare
+        if (left < -86400000) {
+          root.classList.add('is-over');
+          root.querySelector<HTMLElement>('[data-over]')!.hidden = false;
+        }
+        return;
+      }
+      const d = Math.floor(left / 86400000), h = Math.floor(left / 3600000) % 24, m = Math.floor(left / 60000) % 60;
+      box.querySelector('[data-u="d"]')!.textContent = String(d);
+      box.querySelector('[data-u="h"]')!.textContent = pad(h);
+      box.querySelector('[data-u="m"]')!.textContent = pad(m);
+    };
+    tick();
+    setInterval(tick, 30000);
+
+    // La scelta della sala e il widget TheFork, caricato solo quando si apre.
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-venue]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const load = (panel: HTMLElement) => {
+      const frame = panel.querySelector<HTMLElement>('[data-src]');
+      if (!frame || frame.querySelector('iframe')) return;
+      const ifr = document.createElement('iframe');
+      ifr.src = frame.dataset.src!;
+      ifr.title = frame.dataset.title!;
+      ifr.loading = 'lazy';
+      frame.append(ifr);
+    };
+    const pick = (id: string) => {
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.venue === id)));
+      panels.forEach((p) => {
+        p.hidden = p.dataset.panel !== id;
+        if (!p.hidden) load(p);
+      });
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => pick(t.dataset.venue!)));
+
+    const booker = root.querySelector<HTMLElement>('#prenota-cenone')!;
+    const go = (id?: string) => {
+      if (id) pick(id);
+      booker.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    // Su questa pagina «Prenota» (anche quello dell'header e della barra in basso)
+    // porta alla prenotazione del Cenone, non alla scelta del tavolo normale.
+    document.addEventListener('click', (e) => {
+      // «Il menu» della barra in basso mostra il menu del Cenone, qui sopra
+      const menu = (e.target as Element).closest('.mobile-bar__item--menu');
+      if (menu) { e.preventDefault(); root.querySelector('#menu-cenone')!.scrollIntoView({ behavior: 'smooth' }); return; }
+      const a = (e.target as Element).closest<HTMLElement>('[data-nye-book], [data-book]');
+      if (!a || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      go(a.dataset.pick);
+    }, true);
+
+    if ('IntersectionObserver' in window) {
+      // il widget si prepara quando la sezione si avvicina
+      new IntersectionObserver((es, io) => {
+        if (es.some((x) => x.isIntersecting)) { panels.filter((p) => !p.hidden).forEach(load); io.disconnect(); }
+      }, { rootMargin: '400px 0px' }).observe(booker);
+      // il pulsante fisso compare dopo l'apertura e sparisce sulla prenotazione
+      const sticky = root.querySelector<HTMLElement>('[data-sticky]')!;
+      const seen = new Set<Element>();
+      const io = new IntersectionObserver((es) => {
+        es.forEach((x) => (x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)));
+        sticky.classList.toggle('is-on', seen.size === 0);
+      });
+      [root.querySelector('.nye-hero')!, booker, root.querySelector('.nye-final')!].forEach((el) => io.observe(el));
+    }
+  }
+</script>

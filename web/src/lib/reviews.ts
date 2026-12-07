@@ -49,3 +49,8 @@ export const platforms: PlatformSummary[] = PLATFORMS.map(({ name, scale, locali
 /** Tutte le recensioni, e lo stesso numero arrotondato per difetto alle migliaia per il titolo. */
 export const totalReviews = platforms.reduce((n, p) => n + p.count, 0);
 export const totalReviewsFloor = Math.floor(totalReviews / 1000) * 1000;
+
+/** Voto e recensioni di un solo locale, piattaforma per piattaforma (per le pagine che parlano di una sede). */
+export function ratingsOf(id: string): { name: string; scale: number; rating: number; count: number }[] {
+  return PLATFORMS.flatMap(({ name, scale, locali }) => (locali[id] ? [{ name, scale, ...locali[id] }] : []));
+}

@@ -1,16 +1,26 @@
 ---
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/pinyon-script/400.css';
+import '../styles/capodanno.css';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Figure from './Figure.astro';
+import Logo from './Logo.astro';
 import { lp, OG_LOCALE } from '../lib/i18n';
 import type { Lang } from '../lib/i18n';
 import { getLocali } from '../lib/locali';
 import { telHref } from '../lib/contact';
 import { ratingsOf } from '../lib/reviews';
-import { CAPODANNO, CAPODANNO_TEXT, COURSE_PHOTOS, COURSE_TEASE, COURSE_ALT } from '../lib/capodanno';
+import { CAPODANNO, CAPODANNO_TEXT } from '../lib/capodanno';
 import { breadcrumbSchema, faqSchema, socialImage } from '../lib/schema';
+import garlandTop from '../assets/capodanno/ghirlanda-alto.png';
+import garlandBottom from '../assets/capodanno/ghirlanda-basso.png';
+import table from '../assets/capodanno/tavola.png';
 
-// La landing del Cenone di Capodanno: una sola azione, prenotare. Tutto il
-// resto (menu, sale, recensioni, domande) serve a togliere i dubbi prima.
+// La pagina del Cenone, con la grafica dei post social: carta avorio, rosso
+// vino, ghirlande, serif e corsivo. Si prenota al telefono o in DM.
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = CAPODANNO_TEXT[lang];
@@ -20,11 +30,11 @@ const url = new URL(lp(lang, path), site).href;
 const locale = OG_LOCALE[lang].replace('_', '-');
 const int = new Intl.NumberFormat(locale);
 const dec = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const tel = telHref(CAPODANNO.phone);
 
 const all = await getLocali(lang);
-const venues = CAPODANNO.venues.map((v) => ({ ...all.find((l) => l.id === v.id)!, nyeUrl: v.bookingUrl, ratings: ratingsOf(v.id) }));
+const venues = CAPODANNO.venues.map((id) => ({ ...all.find((l) => l.id === id)!, ratings: ratingsOf(id) }));
 const image = await socialImage('piatti/1-bistecca', site);
-const roman = ['I', 'II', 'III', 'IV', 'V'];
 
 const jsonLd = [
   breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp(lang, '/') }, { name: c.label, url: lp(lang, path) }], site),
@@ -47,193 +57,104 @@ const jsonLd = [
       address: { '@type': 'PostalAddress', streetAddress: v.street, postalCode: v.postalCode, addressLocality: v.city, addressCountry: 'IT' },
     })),
     offers: { '@type': 'Offer', price: CAPODANNO.price, priceCurrency: 'EUR', url },
-    organizer: { '@type': 'Organization', '@id': new URL(lp('it', '/'), site).href + '#organization', name: 'Trattoria Boboli', url: new URL(lp(lang, '/'), site).href },
+    organizer: { '@type': 'Organization', '@id': new URL(lp('it', '/'), site).href + '#organization', name: 'Trattoria Boboli', telephone: CAPODANNO.phone, url: new URL(lp(lang, '/'), site).href },
   },
   faqSchema(c.faq),
 ];
+
 ---
 <Base lang={lang} path={path} title={c.title} description={c.desc} image={image} jsonLd={jsonLd}>
-  <article class="nye" data-midnight={CAPODANNO.midnight}>
-    {/* ── Apertura: cosa, quando, quanto, e il pulsante ── */}
-    <header class="nye-hero">
-      <div class="nye-hero__sky" aria-hidden="true"></div>
-      <div class="nye-hero__text">
-        <nav class="u-label nye__crumb" aria-label="Breadcrumb">
-          <a href={lp(lang, '/')}>Boboli</a> › <span aria-current="page">{c.label}</span>
-        </nav>
-        <p class="u-label nye__kicker nye-rise" style="--d:0">{c.kicker}</p>
-        <h1 class="nye-hero__title">
-          <span class="nye-rise" style="--d:1">{c.h1[0]}</span>
-          <span class="nye-hero__gold nye-rise" style="--d:2">{c.h1[1]}</span>
-        </h1>
-        <p class="nye-hero__lead nye-rise" style="--d:3">{c.lead}</p>
-        <div class="nye-price nye-rise" style="--d:4">
-          <span class="nye-price__num">{c.price}</span>
-          <span class="nye-price__meta"><b>{c.perPerson}</b>{c.included}</span>
-        </div>
-        <div class="nye-hero__ctas nye-rise" style="--d:5">
-          <a class="nye-btn nye-btn--primary" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
-          <a class="nye-btn nye-btn--line" href="#menu-cenone">{c.ctaMenu}</a>
-        </div>
-        <div class="nye-count nye-rise" style="--d:6" data-count aria-live="off">
-          <span class="u-label nye-count__label">{c.countdown.before}</span>
-          <span class="nye-count__units">
-            <span><b data-u="d">––</b>{c.countdown.days}</span>
-            <span><b data-u="h">––</b>{c.countdown.hours}</span>
-            <span><b data-u="m">––</b>{c.countdown.minutes}</span>
-          </span>
-          <span class="nye-count__after" hidden>{c.countdown.after}</span>
-        </div>
+  <article class="cdn">
+    {/* ── L'invito: come la prima grafica ── */}
+    <header class="cdn-invite">
+      <Image class="cdn-garland cdn-garland--top" src={garlandTop} alt="" widths={[480, 720, 1060]} sizes="(max-width: 760px) 92vw, 700px" loading="eager" />
+      <nav class="cdn-crumb" aria-label="Breadcrumb">
+        <a href={lp(lang, '/')}>Boboli</a> · <span aria-current="page">{c.label}</span>
+      </nav>
+      <div class="cdn-invite__logo cdn-in" style="--d:0"><Logo /></div>
+      <p class="cdn-caps cdn-red cdn-in" style="--d:1">{c.invite}</p>
+      <h1 class="cdn-invite__title">
+        <span class="cdn-invite__big cdn-in" style="--d:2">{c.cenone}</span>
+        <span class="cdn-script cdn-invite__script cdn-in" style="--d:3">{c.script}</span>
+      </h1>
+      <div class="cdn-rule cdn-in" style="--d:4" aria-hidden="true"></div>
+      <p class="cdn-invite__gf cdn-in" style="--d:4">{c.gf}</p>
+      <div class="cdn-rule cdn-in" style="--d:4" aria-hidden="true"></div>
+      <p class="cdn-caps cdn-red cdn-invite__when cdn-in" style="--d:5">{c.when}</p>
+      <p class="cdn-invite__lead cdn-in" style="--d:5">{c.lead}</p>
+      <div class="cdn-ctas cdn-in" style="--d:6">
+        <a class="cdn-btn cdn-btn--red" href={tel} data-cdn="call">{c.call} · {CAPODANNO.phoneShown}</a>
+        <a class="cdn-btn cdn-btn--line" href={CAPODANNO.dm} target="_blank" rel="noopener" data-cdn="dm">{c.dm}</a>
       </div>
-      <div class="nye-hero__media">
-        <div class="nye-arch">
-          <Figure slot="piatti/1-bistecca" alt={c.courses[2].name} label="" widths={[480, 800, 1200]} sizes="(max-width: 900px) 80vw, 40vw" priority />
-        </div>
-        <svg class="nye-seal" viewBox="0 0 200 200" aria-hidden="true">
-          <defs><path id="nye-ring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
-          <text><textPath href="#nye-ring" textLength="500">{`${c.menuNote.replace(/\.$/, '')} · 31.12.2026 · `}</textPath></text>
-        </svg>
-      </div>
+      <a class="cdn-caps cdn-green cdn-scroll cdn-in" style="--d:7" href="#menu-cenone">{c.scroll} <span aria-hidden="true">↓</span></a>
+      <Image class="cdn-garland cdn-garland--bottom" src={garlandBottom} alt="" widths={[480, 720, 1060]} sizes="(max-width: 760px) 92vw, 700px" />
     </header>
 
-    <ul class="nye-proofs" aria-label={c.menuNote}>
-      {c.proofs.map((p) => <li>{p}</li>)}
-    </ul>
-
-    {/* ── Il menu: una portata per riga, la foto grande accanto. Si legge come
-         una cena che si apparecchia mentre scorri. ── */}
-    <section class="nye-menu" id="menu-cenone" aria-labelledby="nye-menu-title">
-      <div class="nye-menu__head">
-        <p class="u-label nye__kicker">{c.menuKicker}</p>
-        <h2 class="nye-menu__title" id="nye-menu-title">{c.menuTitle}</h2>
-        <p class="u-label nye-menu__note">{c.menuNote}</p>
+    {/* ── Il menu: come la seconda grafica ── */}
+    <section class="cdn-menu" id="menu-cenone" aria-labelledby="cdn-menu-title">
+      <div class="cdn-menu__text">
+        <h2 class="cdn-script cdn-menu__title" id="cdn-menu-title">{c.menuTitle}</h2>
+        <p class="cdn-caps cdn-red cdn-menu__gf">{c.gf}</p>
+        {c.menu.map((s) => (
+          <div class="cdn-course" data-reveal>
+            <h3 class="cdn-caps cdn-red cdn-course__cat">{s.cat}</h3>
+            {s.items.map(([n, d]) => (
+              <div class="cdn-dish">
+                <p class="cdn-dish__name">{n}</p>
+                <p class="cdn-dish__desc">{d}</p>
+              </div>
+            ))}
+          </div>
+        ))}
+        <span class="cdn-short" aria-hidden="true"></span>
+        <p class="cdn-caps cdn-menu__incl">{c.included}</p>
+        <p class="cdn-menu__price">{CAPODANNO.price} € <span>{c.perPerson}</span></p>
       </div>
-      <ol class="nye-courses">
-        {c.courses.map((k, i) => (
-          <li class:list={['nye-course', { 'nye-course--photo': COURSE_PHOTOS[i], 'nye-course--flip': i % 2 === 1 }]} data-reveal>
-            <div class="nye-course__media">
-              {COURSE_PHOTOS[i] ? (
-                <Figure class="nye-course__photo" slot={COURSE_PHOTOS[i]!} alt={COURSE_ALT[lang][i] ?? k.name} label="" widths={[640, 960, 1400]} sizes="(max-width: 900px) 100vw, 55vw" />
-              ) : (
-                k.seal && <Figure class="nye-course__seal" slot={k.seal} alt="" label="" widths={[320, 480]} sizes="(max-width: 900px) 60vw, 300px" />
-              )}
-            </div>
-            <div class="nye-course__body">
-              <span class="nye-course__num" aria-hidden="true">{roman[i]}</span>
-              <h3 class="nye-course__name">{k.name}</h3>
-              <p class="nye-course__tease">{COURSE_TEASE[lang][i]}</p>
-              {k.text && <p class="nye-course__text">{k.text}</p>}
-              {k.sides && (
-                <dl class="nye-course__sides">
-                  {k.sides.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}
-                </dl>
-              )}
-            </div>
+      <Image class="cdn-table" src={table} alt="" widths={[360, 540, 900]} sizes="(max-width: 900px) 70vw, 440px" />
+    </section>
+
+    {/* ── Le tre sale ── */}
+    <section class="cdn-where" aria-labelledby="cdn-where-title">
+      <p class="cdn-caps cdn-red">{c.whereKicker}</p>
+      <h2 class="cdn-script cdn-where__title" id="cdn-where-title">{c.whereTitle}</h2>
+      <ul class="cdn-venues">
+        {venues.map((v) => (
+          <li data-reveal>
+            <p class="cdn-venue__street">{v.street}</p>
+            <p class="cdn-caps cdn-venue__zone">{v.zone}</p>
+            <p class="cdn-venue__name">{v.nameShort}</p>
+            {v.ratings[0] && <p class="cdn-venue__rate">★ {dec.format(v.ratings[0].rating)} · {int.format(v.ratings[0].count)} {c.reviewsCount} {v.ratings[0].name}</p>}
+            <a class="cdn-link" href={lp(lang, `/locali/${v.id}/`)}>{c.wherePage} →</a>
           </li>
         ))}
-      </ol>
-      <div class="nye-bill" data-reveal>
-        <span class="nye-bill__price">{c.price}</span>
-        <span class="nye-bill__meta"><b>{c.perPerson}</b>{c.included}</span>
-        <a class="nye-btn nye-btn--wine" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
-      </div>
+      </ul>
     </section>
 
-    {/* ── Le sale ── */}
-    <section class="nye-where" aria-labelledby="nye-where-title">
-      <p class="u-label nye__kicker">{c.whereKicker}</p>
-      <h2 class="nye-h2" id="nye-where-title">{c.whereTitle}</h2>
-      <p class="nye-sub">{c.whereSub}</p>
-      <div class="nye-venues">
-        {venues.map((v) => (
-          <article class="nye-venue" data-reveal>
-            <Figure class="nye-venue__img" slot={`locali/${v.id}`} alt={v.imageAlt} label="" widths={[640, 960, 1280]} sizes="(max-width: 900px) 100vw, 45vw" />
-            <div class="nye-venue__body">
-              <span class="nye-venue__civic" aria-hidden="true">{v.civic}</span>
-              <h3 class="nye-venue__name"><a href={lp(lang, `/locali/${v.id}/`)}>{v.nameShort}</a></h3>
-              <p class="nye-venue__addr">{v.street}, {v.postalCode} {v.city} · {v.zone}</p>
-              {v.ratings[0] && <p class="nye-venue__rate">★ {dec.format(v.ratings[0].rating)} {v.ratings[0].name} · {int.format(v.ratings[0].count)} {c.reviewsCount}</p>}
-              <a class="nye-btn nye-btn--primary" href="#prenota-cenone" data-nye-book data-pick={v.id}>{c.ctaBook}</a>
-            </div>
-          </article>
-        ))}
+    {/* ── Prenota: come la terza grafica ── */}
+    <section class="cdn-book" id="prenota-cenone" aria-labelledby="cdn-book-title">
+      <Image class="cdn-garland cdn-garland--top" src={garlandTop} alt="" widths={[480, 720, 1060]} sizes="(max-width: 760px) 92vw, 700px" />
+      <h2 class="cdn-script cdn-book__title" id="cdn-book-title">{c.bookTitle}</h2>
+      <p class="cdn-caps cdn-red cdn-book__limited">{c.limited}</p>
+      <div class="cdn-rule" aria-hidden="true"></div>
+      <p class="cdn-caps cdn-grey">{c.callUs}</p>
+      <a class="cdn-book__phone" href={tel} data-cdn="call">{CAPODANNO.phoneShown}</a>
+      <p class="cdn-book__or">{c.orDm}</p>
+      <div class="cdn-ctas">
+        <a class="cdn-btn cdn-btn--red" href={tel} data-cdn="call">{c.call}</a>
+        <a class="cdn-btn cdn-btn--line" href={CAPODANNO.dm} target="_blank" rel="noopener" data-cdn="dm">{c.dmButton} ↗</a>
       </div>
-    </section>
-
-    {/* ── Come si prenota, e la prenotazione ── */}
-    <section class="nye-book" id="prenota-cenone" aria-labelledby="nye-book-title">
-      <div class="nye-book__intro">
-        <p class="u-label nye__kicker">{c.howKicker}</p>
-        <h2 class="nye-h2" id="nye-book-title">{c.howTitle}</h2>
-        <ol class="nye-steps">
-          {c.steps.map(([h, p], i) => (
-            <li><span class="nye-steps__n" aria-hidden="true">{i + 1}</span><b>{h}</b><span>{p}</span></li>
-          ))}
-        </ol>
-      </div>
-      <div class="nye-booker">
-        <p class="u-label nye-booker__label" id="nye-pick">{c.bookPick}</p>
-        <div class="nye-booker__tabs" role="group" aria-labelledby="nye-pick">
-          {venues.map((v, i) => (
-            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-venue={v.id}>
-              <b>{v.nameShort.replace(/ Gluten Free$/, '')}</b>
-              <span>{v.street}</span>
-            </button>
-          ))}
-        </div>
-        {venues.map((v, i) => (
-          <div class="nye-booker__panel" data-panel={v.id} hidden={i !== 0}>
-            {v.nyeUrl ? (
-              <>
-                <div class="nye-booker__frame" data-src={v.nyeUrl} data-title={c.bookWidget(v.nameShort)}></div>
-                <a class="nye-booker__open" href={v.nyeUrl} target="_blank" rel="noopener">{c.bookOpen} &#8599;</a>
-              </>
-            ) : (
-              <div class="nye-booker__soon">
-                <p>{c.bookSoon}</p>
-                {v.phone && (
-                  <a class="nye-btn nye-btn--primary nye-booker__tel" href={telHref(v.phone)}>
-                    {c.bookCall(v.nameShort.replace(/ Gluten Free$/, ''))}<span>{v.phone}</span>
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </section>
-
-    {/* ── Recensioni ── */}
-    <section class="nye-reviews" aria-labelledby="nye-rev-title">
-      <p class="u-label nye__kicker">{c.reviewsKicker}</p>
-      <h2 class="nye-h2" id="nye-rev-title">{c.reviewsTitle}</h2>
-      <p class="nye-sub">{c.reviewsSub}</p>
-      <div class="nye-rev-grid">
-        {venues.map((v) => (
-          <div class="nye-rev" data-reveal>
-            <h3 class="nye-rev__name">{v.nameShort}</h3>
-            <ul>
-              {v.ratings.map((r) => (
-                <li style={`--score:${r.rating / r.scale}`}>
-                  <span class="u-label">{r.name}</span>
-                  <span class="nye-rev__score">{dec.format(r.rating)}<small>/{r.scale}</small></span>
-                  <span class="nye-rev__bar" aria-hidden="true"></span>
-                  <span class="nye-rev__count">{int.format(r.count)} {c.reviewsCount}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <div class="cdn-rule" aria-hidden="true"></div>
+      <p class="cdn-caps cdn-red">{c.when}</p>
+      <p class="cdn-book__streets">{venues.map((v) => v.street).join('  ·  ')}</p>
+      <p class="cdn-book__summary">{c.summary}</p>
+      <div class="cdn-book__logo"><Logo /></div>
+      <Image class="cdn-garland cdn-garland--bottom" src={garlandBottom} alt="" widths={[480, 720, 1060]} sizes="(max-width: 760px) 92vw, 700px" />
     </section>
 
     {/* ── Domande ── */}
-    <section class="nye-faq" aria-labelledby="nye-faq-title">
-      <div>
-        <p class="u-label nye__kicker">{c.faqKicker}</p>
-        <h2 class="nye-h2" id="nye-faq-title">{c.faqTitle}</h2>
-      </div>
-      <div class="nye-faq__list">
+    <section class="cdn-faq" aria-labelledby="cdn-faq-title">
+      <h2 class="cdn-script cdn-faq__title" id="cdn-faq-title">{c.faqTitle}</h2>
+      <div class="cdn-faq__list">
         {c.faq.map(([q, a], i) => (
           <details open={i === 0}>
             <summary>{q}</summary>
@@ -243,100 +164,31 @@ const jsonLd = [
       </div>
     </section>
 
-    {/* ── Chiusura ── */}
-    <section class="nye-final">
-      <div class="nye-hero__sky" aria-hidden="true"></div>
-      <h2 class="nye-final__title">{c.finalTitle}</h2>
-      <p class="u-label nye-final__sub">{c.finalSub}</p>
-      <a class="nye-btn nye-btn--primary" href="#prenota-cenone" data-nye-book>{c.ctaBook}</a>
-      <p class="nye-over" hidden data-over>{c.over}</p>
-    </section>
-
-    <a class="nye-sticky" href="#prenota-cenone" data-nye-book data-sticky>{c.sticky} <span aria-hidden="true">→</span></a>
+    {/* barra fissa su telefono: le due azioni sempre a portata di pollice */}
+    <div class="cdn-dock" data-dock>
+      <a class="cdn-dock__call" href={tel} data-cdn="call">{c.call}</a>
+      <a class="cdn-dock__dm" href={CAPODANNO.dm} target="_blank" rel="noopener" data-cdn="dm">{c.dm}</a>
+    </div>
   </article>
 </Base>
 
 <script>
-  const root = document.querySelector<HTMLElement>('.nye');
+  const root = document.querySelector<HTMLElement>('.cdn');
   if (root) {
-    // Conto alla rovescia fino alla mezzanotte di Firenze.
-    const midnight = new Date(root.dataset.midnight!).getTime();
-    const box = root.querySelector<HTMLElement>('[data-count]');
-    const pad = (n: number) => String(n).padStart(2, '0');
-    const tick = () => {
-      const left = midnight - Date.now();
-      if (!box) return;
-      if (left <= 0) {
-        box.querySelector<HTMLElement>('.nye-count__units')!.hidden = true;
-        box.querySelector<HTMLElement>('.nye-count__label')!.hidden = true;
-        box.querySelector<HTMLElement>('.nye-count__after')!.hidden = false;
-        // passato il primo dell'anno la pagina resta, ma senza invito a prenotare
-        if (left < -86400000) {
-          root.classList.add('is-over');
-          root.querySelector<HTMLElement>('[data-over]')!.hidden = false;
-        }
-        return;
-      }
-      const d = Math.floor(left / 86400000), h = Math.floor(left / 3600000) % 24, m = Math.floor(left / 60000) % 60;
-      box.querySelector('[data-u="d"]')!.textContent = String(d);
-      box.querySelector('[data-u="h"]')!.textContent = pad(h);
-      box.querySelector('[data-u="m"]')!.textContent = pad(m);
-    };
-    tick();
-    setInterval(tick, 30000);
-
-    // La scelta della sala e il widget TheFork, caricato solo quando si apre.
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-venue]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
-    const load = (panel: HTMLElement) => {
-      const frame = panel.querySelector<HTMLElement>('[data-src]');
-      if (!frame || frame.querySelector('iframe')) return;
-      const ifr = document.createElement('iframe');
-      ifr.src = frame.dataset.src!;
-      ifr.title = frame.dataset.title!;
-      ifr.loading = 'lazy';
-      frame.append(ifr);
-    };
-    const pick = (id: string) => {
-      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.venue === id)));
-      panels.forEach((p) => {
-        p.hidden = p.dataset.panel !== id;
-        if (!p.hidden) load(p);
-      });
-    };
-    tabs.forEach((t) => t.addEventListener('click', () => pick(t.dataset.venue!)));
-
-    const booker = root.querySelector<HTMLElement>('#prenota-cenone')!;
-    const go = (id?: string) => {
-      if (id) pick(id);
-      booker.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    };
-    // Su questa pagina «Prenota» (anche quello dell'header e della barra in basso)
-    // porta alla prenotazione del Cenone, non alla scelta del tavolo normale.
+    document.documentElement.classList.add('has-cdn-dock');
+    // «Prenota» dell'header e della barra del sito portano alla prenotazione del Cenone
     document.addEventListener('click', (e) => {
-      // «Il menu» della barra in basso mostra il menu del Cenone, qui sopra
-      const menu = (e.target as Element).closest('.mobile-bar__item--menu');
-      if (menu) { e.preventDefault(); root.querySelector('#menu-cenone')!.scrollIntoView({ behavior: 'smooth' }); return; }
-      const a = (e.target as Element).closest<HTMLElement>('[data-nye-book], [data-book]');
+      const a = (e.target as Element).closest<HTMLElement>('[data-book], .mobile-bar__item--menu');
       if (!a || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      go(a.dataset.pick);
+      const target = a.matches('.mobile-bar__item--menu') ? '#menu-cenone' : '#prenota-cenone';
+      root.querySelector(target)!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }, true);
-
-    if ('IntersectionObserver' in window) {
-      // il widget si prepara quando la sezione si avvicina
-      new IntersectionObserver((es, io) => {
-        if (es.some((x) => x.isIntersecting)) { panels.filter((p) => !p.hidden).forEach(load); io.disconnect(); }
-      }, { rootMargin: '400px 0px' }).observe(booker);
-      // il pulsante fisso compare dopo l'apertura e sparisce sulla prenotazione
-      const sticky = root.querySelector<HTMLElement>('[data-sticky]')!;
-      const seen = new Set<Element>();
-      const io = new IntersectionObserver((es) => {
-        es.forEach((x) => (x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)));
-        sticky.classList.toggle('is-on', seen.size === 0);
-      });
-      [root.querySelector('.nye-hero')!, booker, root.querySelector('.nye-final')!].forEach((el) => io.observe(el));
-    }
+    // chiamate e DM nel dataLayer, per misurare le prenotazioni della pagina
+    root.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLElement>('[data-cdn]');
+      if (a) ((window as any).dataLayer ||= []).push({ event: a.dataset.cdn === 'call' ? 'capodanno_call' : 'capodanno_dm' });
+    });
   }
 </script>

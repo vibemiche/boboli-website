@@ -50,6 +50,7 @@ const widgets = Object.fromEntries(
 </dialog>
 
 <script>
+  import { track } from '../lib/track';
   const dlg = document.getElementById('prenota');
   if (dlg instanceof HTMLDialogElement && typeof dlg.showModal === 'function') {
     const widgets: Record<string, { url: string; title: string }> = JSON.parse(dlg.dataset.widgets ?? '{}');
@@ -86,7 +87,7 @@ const widgets = Object.fromEntries(
       }
       if (iframe.src !== w.url) iframe.src = w.url;
       iframe.title = w.title;
-      ((window as any).dataLayer ||= []).push({ event: 'booking_open', locale: id });
+      track('booking_open', { locale: id });
     };
 
     document.querySelectorAll<HTMLElement>('[data-book]').forEach((el) => {

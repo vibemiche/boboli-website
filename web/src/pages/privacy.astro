@@ -4,6 +4,7 @@ import { lp } from '../lib/i18n';
 import { ui } from '../lib/ui';
 import { LEGAL, legalAddress } from '../lib/legal';
 import { breadcrumbSchema } from '../lib/schema';
+import { META_PIXEL_ID } from '../lib/tracking';
 
 // Informativa privacy e cookie (artt. 13 e 14 GDPR). Solo in italiano: i moduli
 // delle altre lingue rimandano qui. Da far rivedere a un consulente privacy,
@@ -87,7 +88,7 @@ const jsonLd = [breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp('it', '/')
         I dati sono letti solo dalle persone di {LEGAL.name} e dei nostri locali autorizzate a gestire richieste e
         candidature. Per il funzionamento del sito ci affidiamo ad alcuni fornitori: il servizio che ospita il sito,
         FormSubmit, che inoltra per e-mail i moduli compilati, Google (Gmail), che gestisce le caselle di posta dei
-        locali, e Google Ireland Limited per gli strumenti di misurazione descritti nella sezione sui cookie. Non vendiamo né diffondiamo i tuoi dati.
+        locali, e Google Ireland Limited{META_PIXEL_ID && ' e Meta Platforms Ireland Limited'} per gli strumenti di misurazione descritti nella sezione sui cookie. Non vendiamo né diffondiamo i tuoi dati.
       </p>
       <p>
         Alcuni di questi fornitori possono trattare i dati fuori dall'Unione europea, in particolare negli Stati Uniti.
@@ -110,17 +111,18 @@ const jsonLd = [breadcrumbSchema([{ name: 'Trattoria Boboli', url: lp('it', '/')
         lingua che scegli dal selettore e la tua scelta sui cookie.
       </p>
       <p>
-        <strong>Solo se accetti dal banner</strong> usiamo, tramite Google Tag Manager, i cookie di Google Ireland Limited:
+        <strong>Solo se accetti dal banner</strong> usiamo, tramite Google Tag Manager, i cookie di Google Ireland Limited{META_PIXEL_ID && ' e il pixel di Meta Platforms Ireland Limited'}:
       </p>
       <ul>
         <li><strong>Google Analytics 4</strong> (statistica): ci dice in forma aggregata quante persone visitano il sito e quali pagine guardano. Cookie <code>_ga</code> e <code>_ga_*</code>, durata fino a 2 anni.</li>
         <li><strong>Google Ads</strong> (marketing): misura se un annuncio ha portato a una prenotazione o a una richiesta, e permette di mostrare i nostri annunci a chi ha già visitato il sito. Cookie <code>_gcl_*</code>, durata fino a 90 giorni, oltre ai cookie di Google sul dominio google.com.</li>
+        {META_PIXEL_ID && <li><strong>Pixel di Meta</strong> (marketing): misura se un annuncio su Facebook o Instagram ha portato a una prenotazione, a una chiamata o a un messaggio, e permette di mostrare i nostri annunci a chi ha già visitato il sito. Cookie <code>_fbp</code> e <code>_fbc</code>, durata fino a 90 giorni. Meta tratta i dati come contitolare per la raccolta e la trasmissione, secondo la sua informativa (<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">facebook.com/privacy/policy</a>).</li>}
       </ul>
       <p>
         La base giuridica è il tuo consenso (art. 6.1.a GDPR). Se rifiuti o chiudi il banner, questi cookie non
         vengono installati: Google riceve soltanto segnali tecnici anonimi, senza identificativi, che usa per stime
         aggregate (Consent Mode). Puoi cambiare idea quando vuoi dal link «Preferenze cookie» in fondo a ogni pagina.
-        I dati possono essere trattati da Google anche negli Stati Uniti, secondo quanto indicato sopra.
+        I dati possono essere trattati da Google{META_PIXEL_ID && ' e da Meta'} anche negli Stati Uniti, secondo quanto indicato sopra.
         I servizi esterni elencati sopra possono usare propri cookie solo quando li apri: trovi i dettagli nelle loro informative.
       </p>
 

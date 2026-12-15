@@ -15,3 +15,16 @@ export const tracking = indexable || import.meta.env.PUBLIC_TRACKING === 'true';
  * ora portano alla pagina di ringraziamento del locale (vedi vercel.json).
  */
 export const THANKS_PATH = (id: string) => `/grazie/${id}/`;
+
+/**
+ * Il pixel di Meta (Facebook e Instagram Ads), creato nel Business Manager del
+ * ristorante: Gestione eventi → Set di dati. Finché è null il pixel non c'è.
+ * Parte solo se il visitatore accetta i cookie dal banner.
+ */
+export const META_PIXEL_ID: string | null = '967613149397436';
+
+/**
+ * Il codice di verifica del dominio di Meta (Impostazioni business → Brand
+ * safety → Domini → metodo «meta-tag»): solo il valore di content="…".
+ */
+export const META_DOMAIN_VERIFICATION: string | null = null;

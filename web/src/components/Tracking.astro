@@ -7,17 +7,18 @@
 //   contact_click     clic su telefono o WhatsApp                   {method}
 //   order_click       clic su Glovo
 //   smartbox_click    clic sulla registrazione del voucher Smartbox
+// Gli stessi eventi vanno anche al pixel di Meta, tradotti in src/lib/track.ts.
 ---
 <script>
-  const w = window as any;
-  w.dataLayer = w.dataLayer || [];
-  const push = (event: string, data: Record<string, unknown> = {}) => w.dataLayer.push({ event, ...data });
+  import { track } from '../lib/track';
+  const push = track;
 
   document.addEventListener('click', (e) => {
     const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
     if (!a) return;
     const url = a.href;
-    if (url.startsWith('tel:')) push('contact_click', { method: 'phone', link_url: url });
+    // sulla pagina di Capodanno le chiamate le conta già capodanno_call: a Meta una volta sola
+    if (url.startsWith('tel:')) push('contact_click', { method: 'phone', link_url: url }, { meta: !a.hasAttribute('data-cdn') });
     else if (/wa\.me|whatsapp\.com/.test(url)) push('contact_click', { method: 'whatsapp', link_url: url });
     else if (/glovoapp\.com/.test(url)) push('order_click', { link_url: url });
     else if (/smartbox\.com/.test(url)) push('smartbox_click', { link_url: url });

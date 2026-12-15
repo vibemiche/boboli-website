@@ -35,6 +35,7 @@ const { l } = Astro.props;
 </Base>
 
 <script>
+  import { track } from '../../lib/track';
   const id = document.querySelector<HTMLElement>('[data-thanks]')?.dataset.thanks;
   if (id) {
     if (window.top !== window) {
@@ -46,7 +47,7 @@ const { l } = Astro.props;
       const KEY = 'boboli-thanks-' + id;
       let seen = false;
       try { seen = !!sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, '1'); } catch {}
-      if (!seen) ((window as any).dataLayer ||= []).push({ event: 'booking_complete', locale: id });
+      if (!seen) track('booking_complete', { locale: id });
     }
   }
 </script>

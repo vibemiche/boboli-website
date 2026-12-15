@@ -8,7 +8,7 @@ import BookingDialog from '../components/BookingDialog.astro';
 import Consent from '../components/Consent.astro';
 import Tracking from '../components/Tracking.astro';
 import { indexable, href } from '../lib/site';
-import { GTM_ID, tracking } from '../lib/tracking';
+import { GTM_ID, META_PIXEL_ID, META_DOMAIN_VERIFICATION, tracking } from '../lib/tracking';
 import { LANGS, FALLBACK, OG_LOCALE, lp } from '../lib/i18n';
 import type { Lang } from '../lib/i18n';
 import { getLocali } from '../lib/locali';
@@ -53,6 +53,7 @@ const abs = (l: Lang) => new URL(lp(l, path), Astro.site).href;
   <meta name="description" content={description} />
   <link rel="canonical" href={abs(lang)} />
   {(!indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
+  {META_DOMAIN_VERIFICATION && <meta name="facebook-domain-verification" content={META_DOMAIN_VERIFICATION} />}
 
   {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}
   <link rel="alternate" hreflang="x-default" href={abs(langs.includes(FALLBACK) ? FALLBACK : langs[0])} />
@@ -87,7 +88,7 @@ const abs = (l: Lang) => new URL(lp(l, path), Astro.site).href;
   {/* Consent Mode v2: tutto negato finché il visitatore non accetta dal banner;
       la scelta salvata vale dalle visite successive. Poi Tag Manager. */}
   {tracking && (
-    <script is:inline define:vars={{ gtm: GTM_ID, now: path.startsWith('/grazie/') }}>
+    <script is:inline define:vars={{ gtm: GTM_ID, meta: META_PIXEL_ID, now: path.startsWith('/grazie/') }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       var ALL = ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage'];
@@ -103,8 +104,28 @@ const abs = (l: Lang) => new URL(lp(l, path), Astro.site).href;
       } catch (e) {}
       var d = state('denied'); d.wait_for_update = 500;
       gtag('consent', 'default', d);
-      window.boboliConsent = function (v) { gtag('consent', 'update', state(v)); dataLayer.push({ event: 'consent_choice', consent: v }); };
-      try { if (localStorage.getItem('boboli-consent') === 'granted') gtag('consent', 'update', state('granted')); } catch (e) {}
+      // Il pixel di Meta non legge il Consent Mode di Google: non lo carico
+      // proprio finché il visitatore non accetta, e se poi rifiuta lo spengo.
+      var granted = false;
+      function startMeta() {
+        if (!meta || !granted) return;
+        window.boboliMetaOn = true;
+        if (window.fbq) { window.fbq('consent', 'grant'); return; }
+        var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!window._fbq) window._fbq = n;
+        n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+        var s = document.createElement('script'), f = document.getElementsByTagName('script')[0];
+        s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; f.parentNode.insertBefore(s, f);
+        n('init', meta);
+        n('track', 'PageView');
+      }
+      window.boboliConsent = function (v) {
+        gtag('consent', 'update', state(v)); dataLayer.push({ event: 'consent_choice', consent: v });
+        granted = v === 'granted';
+        if (granted) startMeta();
+        else if (window.fbq) { window.boboliMetaOn = false; window.fbq('consent', 'revoke'); }
+      };
+      try { if (localStorage.getItem('boboli-consent') === 'granted') { granted = true; gtag('consent', 'update', state('granted')); } } catch (e) {}
       // Tag Manager parte quando la pagina è già comparsa (o al primo gesto), così
       // non toglie banda e processore alla foto di apertura. Gli eventi segnalati
       // nel frattempo restano nel dataLayer e li legge appena parte. Sulla pagina
@@ -112,6 +133,7 @@ const abs = (l: Lang) => new URL(lp(l, path), Astro.site).href;
       var started = false;
       function startGtm() {
         if (started) return; started = true;
+        startMeta();
         dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
         var f = document.getElementsByTagName('script')[0], j = document.createElement('script');
         j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm; f.parentNode.insertBefore(j, f);

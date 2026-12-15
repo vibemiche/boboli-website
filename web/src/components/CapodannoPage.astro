@@ -173,6 +173,7 @@ const jsonLd = [
 </Base>
 
 <script>
+  import { track } from '../lib/track';
   const root = document.querySelector<HTMLElement>('.cdn');
   if (root) {
     document.documentElement.classList.add('has-cdn-dock');
@@ -188,7 +189,7 @@ const jsonLd = [
     // chiamate e DM nel dataLayer, per misurare le prenotazioni della pagina
     root.addEventListener('click', (e) => {
       const a = (e.target as Element).closest<HTMLElement>('[data-cdn]');
-      if (a) ((window as any).dataLayer ||= []).push({ event: a.dataset.cdn === 'call' ? 'capodanno_call' : 'capodanno_dm' });
+      if (a) track(a.dataset.cdn === 'call' ? 'capodanno_call' : 'capodanno_dm');
     });
   }
 </script>

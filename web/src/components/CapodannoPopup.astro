@@ -1,0 +1,138 @@
+---
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/pinyon-script/400.css';
+import { Image } from 'astro:assets';
+import { lp } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import { telHref } from '../lib/contact';
+import { CAPODANNO, CAPODANNO_TEXT } from '../lib/capodanno';
+import garland from '../assets/capodanno/ghirlanda-alto.png';
+
+// L'invito al Cenone che compare da solo dopo qualche secondo, su tutte le
+// pagine tranne quella del Cenone. Non blocca la pagina: è un riquadro in un
+// angolo, si chiude e per qualche giorno non torna. Dal 1° gennaio sparisce.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = CAPODANNO_TEXT[lang];
+const T = {
+  it: { cta: 'Scopri il Cenone', close: 'Chiudi' },
+  en: { cta: 'See the dinner', close: 'Close' },
+  es: { cta: 'Descubre la cena', close: 'Cerrar' },
+  de: { cta: 'Zum Silvester-Dinner', close: 'Schließen' },
+  fr: { cta: 'Découvrir le dîner', close: 'Fermer' },
+}[lang];
+const price = new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(CAPODANNO.price);
+// fine della campagna: mezzanotte del 31, ora di Firenze
+const until = `${CAPODANNO.date}T23:59:59+01:00`;
+---
+<aside class="cdn-pop" id="cdn-pop" role="dialog" aria-modal="false" aria-labelledby="cdn-pop-title" data-until={until} hidden>
+  <button class="cdn-pop__close" type="button" aria-label={T.close}>&times;</button>
+  <Image class="cdn-pop__garland" src={garland} alt="" width={420} loading="lazy" decoding="async" />
+  <p class="cdn-pop__caps">{c.when}</p>
+  <h2 class="cdn-pop__title" id="cdn-pop-title">
+    <span class="cdn-pop__cenone">{c.cenone}</span>
+    <span class="cdn-pop__script">{c.script}</span>
+  </h2>
+  <p class="cdn-pop__gf">{c.gf}</p>
+  <p class="cdn-pop__price"><strong>{price}</strong> {c.perPerson} · {c.included.toLowerCase()}</p>
+  <p class="cdn-pop__limited">{c.limited}</p>
+  <div class="cdn-pop__ctas">
+    <a class="cdn-pop__btn cdn-pop__btn--red" href={lp(lang, '/capodanno/')} data-pop="page">{T.cta}</a>
+    <a class="cdn-pop__btn cdn-pop__btn--line" href={telHref(CAPODANNO.phone)} data-cdn="call" data-pop="call">{c.call} · {CAPODANNO.phoneShown}</a>
+  </div>
+</aside>
+
+<script>
+  import { track } from '../lib/track';
+  const pop = document.getElementById('cdn-pop');
+  const KEY = 'boboli-cdn-pop';
+  const DAYS = 3;
+  if (pop && Date.now() < Date.parse(pop.dataset.until!) && window.top === window) {
+    let closedAt = 0;
+    try { closedAt = Number(localStorage.getItem(KEY)) || 0; } catch {}
+    if (Date.now() - closedAt > DAYS * 864e5) {
+      // aspetta qualche secondo, e che non ci sia davanti il banner dei cookie
+      // o la finestra di prenotazione
+      const free = () => {
+        const consent = document.getElementById('consenso');
+        return (!consent || consent.hidden) && !document.querySelector('dialog[open]');
+      };
+      const open = () => {
+        if (!free()) { setTimeout(open, 1500); return; }
+        pop.hidden = false;
+        requestAnimationFrame(() => pop.classList.add('is-in'));
+        track('capodanno_popup_view');
+      };
+      setTimeout(open, 5000);
+
+      const close = () => {
+        pop.classList.remove('is-in');
+        setTimeout(() => (pop.hidden = true), 250);
+        try { localStorage.setItem(KEY, String(Date.now())); } catch {}
+      };
+      pop.querySelector('.cdn-pop__close')!.addEventListener('click', close);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) close(); });
+      pop.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest<HTMLElement>('[data-pop]');
+        if (!a) return;
+        if (a.dataset.pop === 'call') track('capodanno_call');
+        else track('capodanno_popup_click');
+        // chi ha già scelto non deve rivederlo a ogni pagina
+        try { localStorage.setItem(KEY, String(Date.now())); } catch {}
+      });
+    }
+  }
+</script>
+
+<style>
+  .cdn-pop{
+    --red:#9b1c28;--red-deep:#7a131d;--green:#3e5a2b;--ink:#1f1b19;
+    --serif:'Cormorant Garamond',Garamond,Georgia,serif;
+    position:fixed;z-index:26;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));
+    width:min(360px,calc(100vw - 28px));padding:14px 26px 24px;text-align:center;
+    background:#f5f4ef;color:var(--ink);font-family:var(--serif);font-variant-numeric:lining-nums;
+    border:1px solid rgba(155,28,40,.35);outline:5px solid #f5f4ef;outline-offset:0;
+    box-shadow:0 0 0 6px rgba(155,28,40,.18),0 28px 60px -18px rgba(31,27,25,.55);
+    opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .cdn-pop[hidden]{display:none}
+  .cdn-pop.is-in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.cdn-pop{transition:opacity .2s;transform:none}}
+  .cdn-pop__close{
+    position:absolute;top:0;right:0;width:44px;height:44px;
+    background:none;border:0;color:var(--red);font-size:28px;line-height:1;cursor:pointer;
+  }
+  .cdn-pop__garland{display:block;width:78%;height:auto;margin:0 auto 4px;pointer-events:none}
+  .cdn-pop__caps{margin:0;font-weight:600;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--green)}
+  .cdn-pop__title{margin:6px 0 0;font:inherit;line-height:1}
+  .cdn-pop__cenone{display:block;font-weight:500;font-size:44px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .cdn-pop__script{display:block;margin-top:-2px;font-family:'Pinyon Script',cursive;font-size:36px;color:var(--red)}
+  .cdn-pop__gf{margin:10px 0 0;font-style:italic;font-size:18px;color:var(--green)}
+  .cdn-pop__price{margin:6px 0 0;font-size:17px}
+  .cdn-pop__price strong{font-weight:600;color:var(--red)}
+  .cdn-pop__limited{margin:4px 0 0;font-weight:600;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+  .cdn-pop__ctas{display:grid;gap:8px;margin-top:16px}
+  .cdn-pop__btn{
+    display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;
+    font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;
+    border:1px solid var(--red);transition:background .2s,color .2s;
+  }
+  .cdn-pop__btn--red{background:var(--red);color:#fff}
+  .cdn-pop__btn--line{color:var(--red)}
+  @media (hover:hover){
+    .cdn-pop__btn--red:hover{background:var(--red-deep)}
+    .cdn-pop__btn--line:hover{background:var(--red);color:#fff}
+  }
+  /* da telefono sta sopra la barra con menu e prenotazione */
+  @media (max-width:760px){
+    .cdn-pop{left:14px;right:14px;width:auto;bottom:calc(var(--bar-h) + 10px + env(safe-area-inset-bottom));padding:10px 20px 18px}
+    .cdn-pop__garland{width:60%}
+    .cdn-pop__cenone{font-size:38px}
+    .cdn-pop__script{font-size:31px}
+  }
+  @media (max-height:640px) and (max-width:760px){
+    .cdn-pop__garland,.cdn-pop__gf{display:none}
+    .cdn-pop{padding-top:16px}
+  }
+</style>

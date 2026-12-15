@@ -7,6 +7,7 @@ import WhatsApp from '../components/WhatsApp.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 import Consent from '../components/Consent.astro';
 import Tracking from '../components/Tracking.astro';
+import CapodannoPopup from '../components/CapodannoPopup.astro';
 import { indexable, href } from '../lib/site';
 import { GTM_ID, META_PIXEL_ID, META_DOMAIN_VERIFICATION, tracking } from '../lib/tracking';
 import { LANGS, FALLBACK, OG_LOCALE, lp } from '../lib/i18n';
@@ -35,6 +36,8 @@ interface Props {
 const { lang, path, title, description, image, jsonLd = [], overHero = false, langs = LANGS, noindex = false } = Astro.props;
 const t = ui[lang];
 const locali = await getLocali(lang);
+// l'invito al Cenone: ovunque, tranne sulla sua pagina e sulle pagine di servizio
+const nyePopup = !/^\/(capodanno|grazie|privacy|note-legali|prova-modulo)\//.test(path);
 const abs = (l: Lang) => new URL(lp(l, path), Astro.site).href;
 ---
 <!doctype html>
@@ -173,6 +176,7 @@ const abs = (l: Lang) => new URL(lp(l, path), Astro.site).href;
   <MobileBar lang={lang} />
   <WhatsApp lang={lang} />
   {tracking && <Consent lang={lang} />}
+  {nyePopup && <CapodannoPopup lang={lang} />}
   <Tracking />
 </body>
 </html>

@@ -52,14 +52,15 @@ const until = `${CAPODANNO.date}T23:59:59+01:00`;
     let closedAt = 0;
     try { closedAt = Number(localStorage.getItem(KEY)) || 0; } catch {}
     if (Date.now() - closedAt > DAYS * 864e5) {
-      // aspetta qualche secondo, e che non ci sia davanti il banner dei cookie
-      // o la finestra di prenotazione
-      const free = () => {
-        const consent = document.getElementById('consenso');
-        return (!consent || consent.hidden) && !document.querySelector('dialog[open]');
-      };
+      // Dopo 5 secondi, se il banner dei cookie è già chiuso. Chi lo ignora lo
+      // vede lo stesso dopo 10 secondi, dall'altra parte dello schermo (da
+      // telefono in alto, più compatto). Mai sopra la finestra di prenotazione.
+      const t0 = Date.now();
       const open = () => {
-        if (!free()) { setTimeout(open, 1500); return; }
+        const consent = document.getElementById('consenso');
+        const banner = !!consent && !consent.hidden;
+        if (document.querySelector('dialog[open]') || (banner && Date.now() - t0 < 10000)) { setTimeout(open, 1000); return; }
+        pop.classList.toggle('is-aside', banner);
         pop.hidden = false;
         requestAnimationFrame(() => pop.classList.add('is-in'));
         track('capodanno_popup_view');
@@ -130,6 +131,13 @@ const until = `${CAPODANNO.date}T23:59:59+01:00`;
     .cdn-pop__garland{width:60%}
     .cdn-pop__cenone{font-size:38px}
     .cdn-pop__script{font-size:31px}
+  }
+  /* accanto al banner dei cookie: a destra da computer, in alto da telefono */
+  .cdn-pop.is-aside{left:auto;right:max(18px,env(safe-area-inset-right))}
+  @media (max-width:760px){
+    .cdn-pop.is-aside{left:14px;right:14px;top:max(14px,env(safe-area-inset-top));bottom:auto;transform:translateY(-18px);padding-top:16px}
+    .cdn-pop.is-aside.is-in{transform:none}
+    .cdn-pop.is-aside .cdn-pop__garland,.cdn-pop.is-aside .cdn-pop__gf{display:none}
   }
   @media (max-height:640px) and (max-width:760px){
     .cdn-pop__garland,.cdn-pop__gf{display:none}

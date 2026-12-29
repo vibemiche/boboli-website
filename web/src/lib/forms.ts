@@ -1,5 +1,5 @@
 // WhatsApp: il numero in formato internazionale, senza + né spazi.
-export const WHATSAPP = '393775726708';
+export const WHATSAPP = '390550620287';
 
 // La Smartbox si registra sul sito di Smartbox: controlla il codice, lo lega
 // all'account di chi l'ha ricevuta e garantisce al locale il pagamento.

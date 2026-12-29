@@ -41,7 +41,7 @@ const it = {
     reviews: 'Le recensioni',
     gf: 'Senza glutine',
     language: 'Lingua',
-    whatsapp: 'Scrivici su WhatsApp',
+    whatsapp: 'Prenota su WhatsApp',
   },
   hero: {
     word: 'A tavola!',
@@ -317,7 +317,7 @@ const en: Dict = {
     reviews: 'Reviews',
     gf: 'Gluten free',
     language: 'Language',
-    whatsapp: 'Message us on WhatsApp',
+    whatsapp: 'Book on WhatsApp',
   },
   hero: {
     word: 'A tavola!',
@@ -588,7 +588,7 @@ const es: Dict = {
     reviews: 'Reseñas',
     gf: 'Sin gluten',
     language: 'Idioma',
-    whatsapp: 'Escríbenos por WhatsApp',
+    whatsapp: 'Reserva por WhatsApp',
   },
   hero: {
     word: 'A tavola!',
@@ -859,7 +859,7 @@ const de: Dict = {
     reviews: 'Bewertungen',
     gf: 'Glutenfrei',
     language: 'Sprache',
-    whatsapp: 'Schreib uns auf WhatsApp',
+    whatsapp: 'Über WhatsApp reservieren',
   },
   hero: {
     word: 'A tavola!',
@@ -1130,7 +1130,7 @@ const fr: Dict = {
     reviews: 'Les avis',
     gf: 'Sans gluten',
     language: 'Langue',
-    whatsapp: 'Écris-nous sur WhatsApp',
+    whatsapp: 'Réserve sur WhatsApp',
   },
   hero: {
     word: 'A tavola!',

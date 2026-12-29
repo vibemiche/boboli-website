@@ -781,7 +781,7 @@ html.is-locked{overflow:hidden}
   transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease;
 }
 .whatsapp svg{width:32px;height:32px;flex:none}
-/* da computer, al passaggio, si apre l'etichetta «Scrivici su WhatsApp» */
+/* da computer, al passaggio, si apre l'etichetta «Prenota su WhatsApp» */
 .whatsapp__label{
   max-width:0;overflow:hidden;white-space:nowrap;
   font-weight:700;font-size:13px;letter-spacing:.02em;
